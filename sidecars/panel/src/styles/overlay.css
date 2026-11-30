@@ -47,9 +47,14 @@
 }
 
 :host(.wm-capsule-host[data-dock="composer"]) .wm-multi-btn,
-:host(.wm-capsule-host[data-dock="composer"]) .wm-capsule-btn {
+:host(.wm-capsule-host[data-dock="composer"]) .wm-capsule-btn,
+:host(.wm-capsule-host[data-dock="composer"]) .wm-profile-btn {
   height: 26px;
   border-radius: var(--radius-pill);
+}
+
+:host(.wm-capsule-host[data-dock="composer"]) .wm-profile-btn {
+  width: 26px;
 }
 
 :host(.wm-capsule-host[data-dock="composer"]) .wm-multi-btn {
@@ -208,6 +213,40 @@
 .wm-capsule-btn.is-open {
   background: color-mix(in srgb, var(--text-primary) 11%, transparent);
   color: var(--text-primary);
+}
+
+/* 快捷「个人主页」图标按钮（停靠在输入框工具栏与顶栏胶囊旁，一键弹出暗黑战绩页） */
+.wm-profile-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-instant) var(--ease-fast),
+    color var(--dur-instant) var(--ease-fast);
+}
+
+.wm-profile-btn:hover {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-primary);
+}
+
+.wm-profile-btn.is-open {
+  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  color: var(--accent-primary);
 }
 
 /* 右侧胶囊通用槽位容器与按指标预占定宽（严格防止动态数值跳动，保留舒展字间距） */

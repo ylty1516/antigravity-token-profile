@@ -10708,9 +10708,14 @@ html[data-profile-fullscreen="true"] .app-bridge-banner-slot,
 }
 
 :host(.wm-capsule-host[data-dock="composer"]) .wm-multi-btn,
-:host(.wm-capsule-host[data-dock="composer"]) .wm-capsule-btn {
+:host(.wm-capsule-host[data-dock="composer"]) .wm-capsule-btn,
+:host(.wm-capsule-host[data-dock="composer"]) .wm-profile-btn {
   height: 26px;
   border-radius: var(--radius-pill);
+}
+
+:host(.wm-capsule-host[data-dock="composer"]) .wm-profile-btn {
+  width: 26px;
 }
 
 :host(.wm-capsule-host[data-dock="composer"]) .wm-multi-btn {
@@ -10868,6 +10873,39 @@ html[data-profile-fullscreen="true"] .app-bridge-banner-slot,
 .wm-capsule-btn.is-open {
   background: color-mix(in srgb, var(--text-primary) 11%, transparent);
   color: var(--text-primary);
+}
+
+.wm-profile-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-instant) var(--ease-fast),
+    color var(--dur-instant) var(--ease-fast);
+}
+
+.wm-profile-btn:hover {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-primary);
+}
+
+.wm-profile-btn.is-open {
+  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  color: var(--accent-primary);
 }
 
 .wm-cap-slot {

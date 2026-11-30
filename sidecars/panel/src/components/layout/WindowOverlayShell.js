@@ -73,6 +73,7 @@ import {
   triggerPluginUpdate,
 } from '../../store/telemetryStore.js';
 import { uiStore } from '../../store/uiStore.js';
+import { profileStore, setProfileFullscreen } from '../../store/profileStore.js';
 
 import {
   CAPSULE_HOST_ID,
@@ -452,6 +453,18 @@ export function mountWindowOverlay() {
       'aria-expanded': 'false',
       onClick: (e) => {
         e.stopPropagation();
+        if (
+          popoverOpen &&
+          uiStore.getState().activeView === 'profile' &&
+          profileStore.getState().fullscreen
+        ) {
+          setProfileFullscreen(false, { syncUrl: false });
+          uiStore.setState({ activeView: 'overview' });
+          syncProfileBtnState();
+          positionFloatingElements();
+          refreshActiveViewScrollbars();
+          return;
+        }
         setPopoverOpen(!popoverOpen);
       },
       onContextmenu: (e) => {
@@ -508,8 +521,46 @@ export function mountWindowOverlay() {
       updateDot,
     ]
   );
+  // 快捷「个人主页」按钮：停靠在输入框/顶栏胶囊旁，一点直接弹出暗黑极简 Token 战绩页
+  const profileQuickBtn = h(
+    'button',
+    {
+      type: 'button',
+      className: 'wm-profile-btn',
+      'aria-label': t('nav.profile'),
+      title: t('nav.profile'),
+      'aria-expanded': 'false',
+      onClick: (e) => {
+        e.stopPropagation();
+        const isAlreadyProfile = popoverOpen && uiStore.getState().activeView === 'profile';
+        if (isAlreadyProfile) {
+          setPopoverOpen(false);
+          return;
+        }
+        uiStore.setState({ activeView: 'profile' });
+        setProfileFullscreen(true, { syncUrl: false });
+        if (!popoverOpen) {
+          setPopoverOpen(true);
+        } else {
+          syncProfileBtnState();
+          positionFloatingElements();
+          refreshActiveViewScrollbars();
+        }
+      },
+    },
+    [createSvgIcon('user', { size: 13 })]
+  );
+
+  function syncProfileBtnState() {
+    const isProfileOpen = Boolean(popoverOpen && uiStore.getState().activeView === 'profile');
+    patchClasses(profileQuickBtn, { 'is-open': isProfileOpen });
+    patchAttr(profileQuickBtn, 'aria-expanded', isProfileOpen ? 'true' : 'false');
+    patchClasses(capsuleBtn, { 'is-open': Boolean(popoverOpen && !isProfileOpen) });
+  }
+
   capsuleShadow.appendChild(multiBtn);
   capsuleShadow.appendChild(capsuleBtn);
+  capsuleShadow.appendChild(profileQuickBtn);
   capsuleShadow.appendChild(topbarUpdateBtn);
 
   // --- 2. 创建 Body 顶层浮层 Portal Shadow Host ---
@@ -1184,18 +1235,32 @@ export function mountWindowOverlay() {
         multiPanelEl.style.left = `${left}px`;
       }
 
-      const rightAnchorEdge =
-        !topbarUpdateBtn.hasAttribute('hidden') && topbarUpdateBtn.getBoundingClientRect
-          ? Math.max(bRect.right, topbarUpdateBtn.getBoundingClientRect().right || 0)
-          : bRect.right;
+      let rightAnchorEdge = bRect.right;
+      if (profileQuickBtn.getBoundingClientRect) {
+        const pr = profileQuickBtn.getBoundingClientRect();
+        if (pr.width > 0) rightAnchorEdge = Math.max(rightAnchorEdge, pr.right || 0);
+      }
+      if (!topbarUpdateBtn.hasAttribute('hidden') && topbarUpdateBtn.getBoundingClientRect) {
+        rightAnchorEdge = Math.max(
+          rightAnchorEdge,
+          topbarUpdateBtn.getBoundingClientRect().right || 0
+        );
+      }
 
       if (popoverOpen) {
         const maxPopCardW = Math.max(280, vw - minLeft - 12);
         const popWidthMode = normalizeClientPopoverWidthMode(curSettings?.popoverWidthMode);
+        const isProfileActive = uiStore.getState().activeView === 'profile';
         let desiredPopW = Math.min(Math.round(POPOVER_BASE_WIDTH * panelScale), maxPopCardW);
         if (popWidthMode === 'custom') {
           desiredPopW = Math.min(
             normalizeClientPopoverWidth(curSettings?.popoverWidth),
+            maxPopCardW
+          );
+        } else if (isProfileActive) {
+          desiredPopW = Math.min(
+            Math.round(860 * panelScale),
+            POPOVER_MAX_AUTO_WIDTH,
             maxPopCardW
           );
         } else if (typeof popoverEl.querySelectorAll === 'function') {
@@ -1288,7 +1353,8 @@ export function mountWindowOverlay() {
         let top;
         if (openPopAbove) {
           const maxPopH = Math.max(240, Math.floor(bRect.top - 20));
-          const targetPopH = Math.min(588, maxPopH);
+          const preferredPopH = uiStore.getState().activeView === 'profile' ? 720 : 588;
+          const targetPopH = Math.min(preferredPopH, maxPopH);
           popoverEl.style.height = `${targetPopH}px`;
           popoverEl.style.maxHeight = `${maxPopH}px`;
           const actualPopH = Math.min(Number(popoverEl.offsetHeight) || targetPopH, maxPopH);
@@ -1526,6 +1592,8 @@ export function mountWindowOverlay() {
       refs?.stepsView?.refs?.refreshStepTableViewport?.();
       refs?.stepsView?.refs?.stepsScroll?.refresh();
       refs?.stepsView?.refs?.modelsScroll?.refresh();
+    } else if (activeView === 'profile') {
+      refs?.profileView?.refs?.viewScrollbar?.refresh();
     } else if (activeView === 'settings') {
       refs?.settingsView?.refs?.viewScrollbar?.refresh();
     }
@@ -1623,7 +1691,7 @@ export function mountWindowOverlay() {
     if (popoverOpen) {
       ensureAppMounted();
     }
-    patchClasses(capsuleBtn, { 'is-open': popoverOpen });
+    syncProfileBtnState();
     patchClasses(popoverEl, { 'is-instant': Boolean(instant && popoverOpen) });
     patchAttr(capsuleBtn, 'aria-expanded', popoverOpen ? 'true' : 'false');
     patchAttr(popoverEl, 'hidden', !popoverOpen);
@@ -1888,6 +1956,7 @@ export function mountWindowOverlay() {
       settingsStructureTab: st.settingsStructureTab,
     }),
     () => {
+      syncProfileBtnState();
       renderCapsuleTelemetry();
       if (popoverOpen) {
         positionFloatingElements();
@@ -1904,11 +1973,24 @@ export function mountWindowOverlay() {
     }
   );
 
+  const unsubProfileFull = profileStore.subscribe(
+    (st) => st.fullscreen,
+    () => {
+      syncProfileBtnState();
+      if (popoverOpen) {
+        positionFloatingElements();
+        schedulePopoverLayoutSync();
+      }
+    }
+  );
+
   const unsubI18n = i18nStore.subscribe(
     (st) => st.locale,
     () => {
       patchAttr(multiBtn, 'aria-label', t('capsule.ariaMulti'));
       patchAttr(capsuleBtn, 'aria-label', t('capsule.ariaMonitor'));
+      patchAttr(profileQuickBtn, 'aria-label', t('nav.profile'));
+      patchAttr(profileQuickBtn, 'title', t('nav.profile'));
       patchAttr(topbarUpdateBtn, 'aria-label', t('capsule.ariaUpdateTitle'));
       patchAttr(topbarUpdateBtn, 'title', t('capsule.ariaUpdateTitle'));
       patchAttr(multiPanelEl, 'aria-label', t('multi.ariaDialog'));
@@ -2344,6 +2426,7 @@ export function mountWindowOverlay() {
       stopAsyncTelemetryLoop();
       unsubStore();
       unsubUiScope();
+      unsubProfileFull();
       unsubI18n();
       try {
         resizeObserver?.disconnect();

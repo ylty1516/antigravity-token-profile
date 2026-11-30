@@ -60875,6 +60875,18 @@ className: 'wm-capsule-btn',
 'aria-expanded': 'false',
 onClick:(e)=>{
 e.stopPropagation();
+if(
+popoverOpen &&
+uiStore.getState().activeView === 'profile' &&
+profileStore.getState().fullscreen
+){
+setProfileFullscreen(false,{syncUrl: false});
+uiStore.setState({activeView: 'overview'});
+syncProfileBtnState();
+positionFloatingElements();
+refreshActiveViewScrollbars();
+return;
+}
 setPopoverOpen(!popoverOpen);
 },
 onContextmenu:(e)=>{
@@ -60931,8 +60943,44 @@ capsuleSlots[4].el,
 updateDot,
 ]
 );
+
+const profileQuickBtn = h(
+'button',
+{
+type: 'button',
+className: 'wm-profile-btn',
+'aria-label': t('nav.profile'),
+title: t('nav.profile'),
+'aria-expanded': 'false',
+onClick:(e)=>{
+e.stopPropagation();
+const isAlreadyProfile = popoverOpen && uiStore.getState().activeView === 'profile';
+if(isAlreadyProfile){
+setPopoverOpen(false);
+return;
+}
+uiStore.setState({activeView: 'profile'});
+setProfileFullscreen(true,{syncUrl: false});
+if(!popoverOpen){
+setPopoverOpen(true);
+} else{
+syncProfileBtnState();
+positionFloatingElements();
+refreshActiveViewScrollbars();
+}
+},
+},
+[createSvgIcon('user',{size: 13})]
+);
+function syncProfileBtnState(){
+const isProfileOpen = Boolean(popoverOpen && uiStore.getState().activeView === 'profile');
+patchClasses(profileQuickBtn,{'is-open': isProfileOpen});
+patchAttr(profileQuickBtn,'aria-expanded',isProfileOpen ? 'true' : 'false');
+patchClasses(capsuleBtn,{'is-open': Boolean(popoverOpen && !isProfileOpen)});
+}
 capsuleShadow.appendChild(multiBtn);
 capsuleShadow.appendChild(capsuleBtn);
+capsuleShadow.appendChild(profileQuickBtn);
 capsuleShadow.appendChild(topbarUpdateBtn);
 
 const portalHost = document.createElement('div');
@@ -61568,17 +61616,31 @@ left = Math.max(minLeft,left);
 multiPanelEl.style.top = `${top}px`;
 multiPanelEl.style.left = `${left}px`;
 }
-const rightAnchorEdge =
-!topbarUpdateBtn.hasAttribute('hidden')&& topbarUpdateBtn.getBoundingClientRect
-? Math.max(bRect.right,topbarUpdateBtn.getBoundingClientRect().right || 0)
-: bRect.right;
+let rightAnchorEdge = bRect.right;
+if(profileQuickBtn.getBoundingClientRect){
+const pr = profileQuickBtn.getBoundingClientRect();
+if(pr.width > 0)rightAnchorEdge = Math.max(rightAnchorEdge,pr.right || 0);
+}
+if(!topbarUpdateBtn.hasAttribute('hidden')&& topbarUpdateBtn.getBoundingClientRect){
+rightAnchorEdge = Math.max(
+rightAnchorEdge,
+topbarUpdateBtn.getBoundingClientRect().right || 0
+);
+}
 if(popoverOpen){
 const maxPopCardW = Math.max(280,vw - minLeft - 12);
 const popWidthMode = normalizeClientPopoverWidthMode(curSettings?.popoverWidthMode);
+const isProfileActive = uiStore.getState().activeView === 'profile';
 let desiredPopW = Math.min(Math.round(POPOVER_BASE_WIDTH * panelScale),maxPopCardW);
 if(popWidthMode === 'custom'){
 desiredPopW = Math.min(
 normalizeClientPopoverWidth(curSettings?.popoverWidth),
+maxPopCardW
+);
+} else if(isProfileActive){
+desiredPopW = Math.min(
+Math.round(860 * panelScale),
+POPOVER_MAX_AUTO_WIDTH,
 maxPopCardW
 );
 } else if(typeof popoverEl.querySelectorAll === 'function'){
@@ -61669,7 +61731,8 @@ const openPopAbove =
 let top;
 if(openPopAbove){
 const maxPopH = Math.max(240,Math.floor(bRect.top - 20));
-const targetPopH = Math.min(588,maxPopH);
+const preferredPopH = uiStore.getState().activeView === 'profile' ? 720 : 588;
+const targetPopH = Math.min(preferredPopH,maxPopH);
 popoverEl.style.height = `${targetPopH}px`;
 popoverEl.style.maxHeight = `${maxPopH}px`;
 const actualPopH = Math.min(Number(popoverEl.offsetHeight)|| targetPopH,maxPopH);
@@ -61897,6 +61960,8 @@ refs?.consumptionView?.refs?.viewScrollbar?.refresh();
 refs?.stepsView?.refs?.refreshStepTableViewport?.();
 refs?.stepsView?.refs?.stepsScroll?.refresh();
 refs?.stepsView?.refs?.modelsScroll?.refresh();
+} else if(activeView === 'profile'){
+refs?.profileView?.refs?.viewScrollbar?.refresh();
 } else if(activeView === 'settings'){
 refs?.settingsView?.refs?.viewScrollbar?.refresh();
 }
@@ -61990,7 +62055,7 @@ popoverOpen = targetOpen;
 if(popoverOpen){
 ensureAppMounted();
 }
-patchClasses(capsuleBtn,{'is-open': popoverOpen});
+syncProfileBtnState();
 patchClasses(popoverEl,{'is-instant': Boolean(instant && popoverOpen)});
 patchAttr(capsuleBtn,'aria-expanded',popoverOpen ? 'true' : 'false');
 patchAttr(popoverEl,'hidden',!popoverOpen);
@@ -62236,6 +62301,7 @@ settingsSubTab: st.settingsSubTab,
 settingsStructureTab: st.settingsStructureTab,
 }),
 ()=>{
+syncProfileBtnState();
 renderCapsuleTelemetry();
 if(popoverOpen){
 positionFloatingElements();
@@ -62251,11 +62317,23 @@ refreshActiveViewScrollbars();
 }
 }
 );
+const unsubProfileFull = profileStore.subscribe(
+(st)=> st.fullscreen,
+()=>{
+syncProfileBtnState();
+if(popoverOpen){
+positionFloatingElements();
+schedulePopoverLayoutSync();
+}
+}
+);
 const unsubI18n = i18nStore.subscribe(
 (st)=> st.locale,
 ()=>{
 patchAttr(multiBtn,'aria-label',t('capsule.ariaMulti'));
 patchAttr(capsuleBtn,'aria-label',t('capsule.ariaMonitor'));
+patchAttr(profileQuickBtn,'aria-label',t('nav.profile'));
+patchAttr(profileQuickBtn,'title',t('nav.profile'));
 patchAttr(topbarUpdateBtn,'aria-label',t('capsule.ariaUpdateTitle'));
 patchAttr(topbarUpdateBtn,'title',t('capsule.ariaUpdateTitle'));
 patchAttr(multiPanelEl,'aria-label',t('multi.ariaDialog'));
@@ -62682,6 +62760,7 @@ stopPolling();
 stopAsyncTelemetryLoop();
 unsubStore();
 unsubUiScope();
+unsubProfileFull();
 unsubI18n();
 try{
 resizeObserver?.disconnect();
