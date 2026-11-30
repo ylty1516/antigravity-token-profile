@@ -10,6 +10,7 @@ export function getViewTabs() {
     { value: 'overview', label: t('nav.overview'), icon: 'pulse' },
     { value: 'consumption', label: t('nav.consumption'), icon: 'chart-bar' },
     { value: 'steps', label: t('nav.steps'), icon: 'table' },
+    { value: 'profile', label: t('nav.profile'), icon: 'user' },
     { value: 'settings', label: t('nav.settings'), icon: 'sliders' },
   ];
 }

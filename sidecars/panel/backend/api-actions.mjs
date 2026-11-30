@@ -18,6 +18,7 @@ import { handleAccountCredentialAction, warmAccountPublicListCache } from './acc
 import { issueAccountActionNonce, verifyAccountActionNonce } from './account-vault-crypto.mjs';
 import {
   clearRemoteEndpointCaches,
+  getEndpointCacheStore,
   resolveEndpointContext,
   trackEndpointRequestEnd,
   trackEndpointRequestStart,
@@ -111,6 +112,7 @@ import {
 import { getSessionMigrationCatalog, migrateSessions } from './session-migrator.mjs';
 import { SESSION_CLIENT_DEFS, resolveClientRoot } from './session-store.mjs';
 import { clearUsageAggregatorMemo } from './usage-aggregator.mjs';
+import { buildProfilePayload, saveProfileConfig } from './profile-stats.mjs';
 import {
   ensureCliStatusLineConfigured,
   getCliStatusLineRuntimeStatus,
@@ -1354,6 +1356,78 @@ export function executeSessionsRevealAction(data = undefined, opts = {}) {
   };
 }
 
+export async function executeProfileGetAction(data = undefined, opts = {}) {
+  const epCtx = resolveActionEndpoint(data, opts);
+  if (!epCtx.ok) {
+    return buildEndpointErrorResponse(epCtx);
+  }
+  const force = data?.force === '1' || data?.force === true;
+  let accountHint = null;
+  const latestEmail = getLatestRecordedHostEmail();
+  if (latestEmail) {
+    accountHint = { email: latestEmail };
+  }
+  if (!epCtx.isRemote && lsRuntimeEndpoint.addr !== 'test.invalid') {
+    if (!lsRuntimeEndpoint.baseUrl) {
+      await ensureLsEndpointDiscovered({ force: false }).catch(() => false);
+    }
+    const store = getEndpointCacheStore(epCtx.endpoint);
+    const hasCached = Array.from(store.listCachedTrajectoryEntries({ shared: true })).length > 0;
+    if (force || !hasCached) {
+      try {
+        const tel = await buildTelemetryPayload('', force, {
+          range: 'all',
+          endpoint: epCtx.endpoint,
+        });
+        if (tel?.account && (tel.account.email || tel.account.name)) {
+          accountHint = {
+            email: tel.account.email || accountHint?.email || '',
+            name: tel.account.name || '',
+          };
+        }
+      } catch {
+        // 离线或冷启动异常时仍基于已缓存数据构建个人主页
+      }
+    }
+  }
+  const settings = loadSettings();
+  const payload = buildProfilePayload({
+    endpoint: epCtx.endpoint,
+    accountHint,
+  });
+  payload.standalonePort = Number(settings?.standalonePort || 0);
+  return {
+    status: 200,
+    contentType: 'application/json',
+    headers: { 'Cache-Control': 'no-store' },
+    body: JSON.stringify(payload),
+  };
+}
+
+export async function executeProfileUpdateAction(data = undefined, opts = {}) {
+  const epCtx = resolveActionEndpoint(data, opts);
+  if (!epCtx.ok) {
+    return buildEndpointErrorResponse(epCtx);
+  }
+  const cleanData = stripEndpointField(data);
+  const { ok } = saveProfileConfig(isPlainObject(cleanData) ? cleanData : {});
+  const latestEmail = getLatestRecordedHostEmail();
+  const settings = loadSettings();
+  const payload = buildProfilePayload({
+    endpoint: epCtx.endpoint,
+    accountHint: latestEmail ? { email: latestEmail } : null,
+  });
+  payload.ok = ok;
+  payload.saved = ok;
+  payload.standalonePort = Number(settings?.standalonePort || 0);
+  return {
+    status: ok ? 200 : 500,
+    contentType: 'application/json',
+    headers: { 'Cache-Control': 'no-store' },
+    body: JSON.stringify(payload),
+  };
+}
+
 const BRIDGE_ROUTE_LOOKUP = new Map(
   BRIDGE_API_ROUTE_DEFS.map((r) => [`${r.method}:${r.path}`, r.action])
 );
@@ -1470,6 +1544,10 @@ export async function dispatchBridgeApiRequest(pathname, method, data, opts = un
       return executeSessionsRedactLedgerAction(data, opts);
     case 'sessions_reveal':
       return executeSessionsRevealAction(data, opts);
+    case 'profile_get':
+      return executeProfileGetAction(data, opts);
+    case 'profile_update':
+      return executeProfileUpdateAction(data, opts);
     default:
       return {
         status: 404,

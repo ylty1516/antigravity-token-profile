@@ -21,6 +21,7 @@ import {
 } from '../shared/settings-normalization.mjs';
 
 const MAX_JSON_BODY_BYTES = 1024 * 1024;
+const MAX_PROFILE_BODY_BYTES = 4 * 1024 * 1024;
 const AUTH_COOKIE_NAME = 'ag_um_token';
 const NO_STORE_HEADERS = {
   'Cache-Control': 'no-store, no-cache, must-revalidate',
@@ -593,9 +594,15 @@ export function createStandaloneWebServer(options = {}) {
         return;
       }
 
+      const isHtmlPageRoute =
+        pathname === '/' ||
+        pathname === '/index.html' ||
+        pathname === '/profile' ||
+        pathname === '/profile/';
+
       const auth = checkRequestAuthorized(req, urlObj);
       if (!auth.ok) {
-        if (auth.status === 401 && (pathname === '/' || pathname === '/index.html') && method === 'GET') {
+        if (auth.status === 401 && isHtmlPageRoute && method === 'GET') {
           sendResponse(
             res,
             401,
@@ -613,10 +620,11 @@ export function createStandaloneWebServer(options = {}) {
         return;
       }
 
-      if (auth.viaQueryToken && (pathname === '/' || pathname === '/index.html') && method === 'GET') {
+      if (auth.viaQueryToken && isHtmlPageRoute && method === 'GET') {
         urlObj.searchParams.delete('token');
         const cleanSearch = urlObj.searchParams.toString();
-        const redirectTarget = cleanSearch ? `/?${cleanSearch}` : '/';
+        const baseTarget = pathname === '/profile' || pathname === '/profile/' ? '/profile' : '/';
+        const redirectTarget = cleanSearch ? `${baseTarget}?${cleanSearch}` : baseTarget;
         res.writeHead(302, {
           Location: redirectTarget,
           'Set-Cookie': `${AUTH_COOKIE_NAME}=${expectedCookieVal}; HttpOnly; SameSite=Strict; Path=/`,
@@ -627,7 +635,7 @@ export function createStandaloneWebServer(options = {}) {
       }
 
       if (method === 'GET' || method === 'HEAD') {
-        if (pathname === '/' || pathname === '/index.html') {
+        if (isHtmlPageRoute) {
           const rawHtml = await readAsset('index.html');
           const html = localizeStandaloneIndexHtml(rawHtml, resolveReqLocale(req));
           sendResponse(res, 200, 'text/html; charset=utf-8', method === 'HEAD' ? '' : html);
@@ -721,7 +729,9 @@ export function createStandaloneWebServer(options = {}) {
           data = Object.fromEntries(urlObj.searchParams.entries());
           delete data.token;
         } else if (method === 'POST') {
-          const rawBody = await readRawBody(req, MAX_JSON_BODY_BYTES);
+          const bodyLimit =
+            pathname === '/api/profile' ? MAX_PROFILE_BODY_BYTES : MAX_JSON_BODY_BYTES;
+          const rawBody = await readRawBody(req, bodyLimit);
           if (rawBody.trim()) {
             try {
               data = JSON.parse(rawBody);

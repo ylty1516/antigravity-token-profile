@@ -122,6 +122,8 @@ const overlayMethods = Object.fromEntries(
 const BRIDGE_MAX_BODY_BYTES = 64 * 1024;
 // 8 MiB 原始导出文件经 Base64 (4/3x) 编码和 JSON 封装后约 10.7 MiB，预留 12 MiB 请求体上限
 const BRIDGE_MAX_EXPORT_BODY_BYTES = 12 * 1024 * 1024;
+// 个人主页头像与作品集封面图片保存预留 4 MiB 请求体上限
+const BRIDGE_MAX_PROFILE_BODY_BYTES = 4 * 1024 * 1024;
 const ALLOWED_BRIDGE_PATHS = new Set(BRIDGE_API_PATHS);
 const CASCADE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const IDE_ROUTE_PROBE_MAX_TIMEOUT_MS = 1000;
@@ -2280,7 +2282,9 @@ export function createWindowBridgeController(options) {
         let maxBodyBytes =
           parsedUrl.pathname === '/api/export-file'
             ? BRIDGE_MAX_EXPORT_BODY_BYTES
-            : BRIDGE_MAX_BODY_BYTES;
+            : parsedUrl.pathname === '/api/profile'
+              ? BRIDGE_MAX_PROFILE_BODY_BYTES
+              : BRIDGE_MAX_BODY_BYTES;
         const chunks = [];
         let totalBytes = 0;
         let aborted = false;

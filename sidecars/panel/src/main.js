@@ -14,6 +14,8 @@ import { applyAppearanceToRoot, syncHostThemeFallback } from './core/appearance.
 import { callSidecarApi, isWindowOverlayMode } from './core/httpClient.js';
 import { i18nStore, setI18nLanguage, syncDocumentLocale } from './i18n/index.js';
 import { startAsyncTelemetryLoop, telemetryStore } from './store/telemetryStore.js';
+import { setProfileFullscreen } from './store/profileStore.js';
+import { uiStore } from './store/uiStore.js';
 
 function isTitleNode(node) {
   return String(node?.tagName || '').toUpperCase() === 'TITLE';
@@ -170,13 +172,23 @@ function startEntry() {
     mountWindowOverlay();
     return;
   }
-  if (
-    typeof window !== 'undefined' &&
-    !window.sidecar?.fetch &&
-    typeof document !== 'undefined' &&
-    document.documentElement
-  ) {
-    document.documentElement.setAttribute('data-standalone', 'true');
+  if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.documentElement) {
+    if (!window.sidecar?.fetch) {
+      document.documentElement.setAttribute('data-standalone', 'true');
+    }
+    const pathname = String(window.location?.pathname || '/').replace(/\/+$/, '') || '/';
+    const params = new URLSearchParams(String(window.location?.search || ''));
+    const viewParam = String(params.get('view') || '').trim().toLowerCase();
+    const wantFullscreen =
+      pathname === '/profile' ||
+      params.get('fullscreen') === '1' ||
+      params.get('mode') === 'showcase';
+    if (pathname === '/profile' || viewParam === 'profile') {
+      uiStore.setState({ activeView: 'profile' });
+      if (wantFullscreen) {
+        setProfileFullscreen(true, { syncUrl: false });
+      }
+    }
   }
   bootstrapApp();
 }

@@ -12,6 +12,11 @@
         "path": "/",
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
         "title": "Usage Monitor"
+      },
+      {
+        "path": "/profile",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Token Profile"
       }
     ]
   }

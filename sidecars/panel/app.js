@@ -1535,6 +1535,8 @@ method: 'POST',
 action: 'sessions_redact_ledger',
 }),
 Object.freeze({path: '/api/sessions/reveal',method: 'POST',action: 'sessions_reveal'}),
+Object.freeze({path: '/api/profile',method: 'GET',action: 'profile_get'}),
+Object.freeze({path: '/api/profile',method: 'POST',action: 'profile_update'}),
 ]);
 const BRIDGE_API_PATHS = Object.freeze(BRIDGE_API_ROUTE_DEFS.map((r)=> r.path));
 function readInjectedWindowBridge(){
@@ -1953,6 +1955,29 @@ database:[
 {tag: 'ellipse',attrs:{cx: '8',cy: '4',rx: '5',ry: '1.8'}},
 {tag: 'path',attrs:{d: 'M3 4v8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8V4'}},
 {tag: 'path',attrs:{d: 'M3 8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8'}},
+],
+user:[
+{tag: 'circle',attrs:{cx: '8',cy: '5.3',r: '2.7'}},
+{tag: 'path',attrs:{d: 'M3.2 13.6c.6-2.4 2.5-3.8 4.8-3.8s4.2 1.4 4.8 3.8'}},
+],
+edit:[
+{tag: 'path',attrs:{d: 'M11.2 2.4l2.4 2.4-7.4 7.4-3.1.7.7-3.1 7.4-7.4z'}},
+],
+'external-link':[
+{tag: 'path',attrs:{d: 'M9.5 2.5h4v4'}},
+{tag: 'path',attrs:{d: 'M7 9l6.5-6.5'}},
+{tag: 'path',attrs:{d: 'M12.5 9.2v3.2a1.1 1.1 0 0 1-1.1 1.1H3.6a1.1 1.1 0 0 1-1.1-1.1V4.6a1.1 1.1 0 0 1 1.1-1.1h3.2'}},
+],
+maximize:[
+{tag: 'path',attrs:{d: 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10'}},
+],
+minimize:[
+{tag: 'path',attrs:{d: 'M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5'}},
+],
+image:[
+{tag: 'rect',attrs:{x: '2.2',y: '3',width: '11.6',height: '10',rx: '1.6'}},
+{tag: 'circle',attrs:{cx: '5.6',cy: '6.2',r: '1.1'}},
+{tag: 'path',attrs:{d: 'M2.8 11.6l3-3 2.3 2.1 2-2.2 3.1 3.1'}},
 ],
 });
 return { SVG_ICON_DEFS };
@@ -3447,6 +3472,68 @@ const I18N_MESSAGES_ZH_CN = Object.freeze({
 'report.mdHeaderTopSteps': '| 步骤 | 时间 | 模型 | 速率 | 首字延迟 | 上下文 | 费用 |',
 'report.mdHeaderProjects': '| 项目 | 会话数 | 调用次数 | 总 Token | 缓存命中率 | 预估费用 |',
 'report.mdHeaderSessions': '| 会话 | 调用次数 | 总 Token | 缓存命中率 | 预估费用 |',
+
+'nav.profile': '个人主页',
+'profile.title': '个人主页',
+'profile.editBtn': '编辑资料',
+'profile.fullscreenBtn': '全屏大屏',
+'profile.exitFullscreenBtn': '返回监控',
+'profile.openWebBtn': '网页大屏',
+'profile.openWebCopied': '已复制独立 Web 启动命令，运行后打开 /profile 即可查看大屏',
+'profile.refreshBtn': '刷新统计',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': '添加作品',
+'profile.showcaseEmptyHint': '点击编辑或添加卡片，展示你的代表作品与项目封面',
+'profile.autoProjectBadge': '自动识别项目',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': '累计 {val} tokens',
+'profile.tooltipActiveDays': '{days} 天活跃 · {calls} 次调用',
+'profile.tooltipPeakMeta': '峰值日期：{date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '共 {exact} tokens · {calls} 次调用 · 缓存命中 {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} 步',
+'profile.editModalTitle': '编辑个人主页',
+'profile.fieldName': '显示名称',
+'profile.fieldNamePlaceholder': '例如：cheng',
+'profile.fieldHandle': '账号 ID (@handle)',
+'profile.fieldHandlePlaceholder': '例如：vintageghost116',
+'profile.fieldAvatar': '头像',
+'profile.uploadAvatar': '上传本地头像',
+'profile.clearAvatar': '清除头像',
+'profile.showcaseManageTitle': 'Showcase 作品集卡片',
+'profile.showcaseFieldTitle': '项目标题',
+'profile.showcaseFieldTitlePlaceholder': '例如：WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': '副标题 / 简介（可选）',
+'profile.showcaseFieldSubtitlePlaceholder': '简短介绍这个项目',
+'profile.showcaseFieldCover': '封面图片',
+'profile.uploadCover': '上传封面图',
+'profile.clearCover': '使用内置渐变封面',
+'profile.showcaseFieldLink': '跳转链接（可选）',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': '关联本地项目（可选）',
+'profile.showcaseNoWorkspace': '不关联工作区',
+'profile.showcaseFieldAccent': '内置渐变风格',
+'profile.showcaseAddBtn': '添加到作品集',
+'profile.showcaseUpdateBtn': '更新此卡片',
+'profile.showcaseCancelEdit': '取消编辑卡片',
+'profile.showcaseEditItem': '编辑',
+'profile.showcaseRemoveItem': '删除',
+'profile.saveBtn': '保存修改',
+'profile.cancelBtn': '取消',
+'profile.savedToast': '个人主页已保存',
+'profile.saveFailedToast': '保存失败：{error}',
+'profile.imageErrorToast': '图片读取失败，请选择常见 PNG/JPG/WebP 图片',
+'profile.loading': '正在聚合本地历史 Token 数据…',
+'profile.emptyActivity': '暂无历史 Token 记录',
 });
 return { I18N_MESSAGES_ZH_CN };
 })();
@@ -4766,6 +4853,68 @@ const I18N_MESSAGES_ZH_TW = Object.freeze({
 "report.mdHeaderTopSteps": "| 步驟 | 時間 | 模型 | 速率 | 首字延遲 | 上下文 | 費用 |",
 "report.mdHeaderProjects": "| 專案 | 工作階段數 | 呼叫次數 | 總 Token | 快取命中率 | 預估費用 |",
 "report.mdHeaderSessions": "| 工作階段 | 呼叫次數 | 總 Token | 快取命中率 | 預估費用 |",
+
+'nav.profile': '個人主頁',
+'profile.title': '個人主頁',
+'profile.editBtn': '編輯資料',
+'profile.fullscreenBtn': '全螢幕大屏',
+'profile.exitFullscreenBtn': '返回監控',
+'profile.openWebBtn': '網頁大屏',
+'profile.openWebCopied': '已複製獨立 Web 啟動指令，執行後開啟 /profile 即可檢視大屏',
+'profile.refreshBtn': '重新整理統計',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': '新增作品',
+'profile.showcaseEmptyHint': '點擊編輯或新增卡片，展示你的代表作品與專案封面',
+'profile.autoProjectBadge': '自動識別專案',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': '累計 {val} tokens',
+'profile.tooltipActiveDays': '{days} 天活躍 · {calls} 次呼叫',
+'profile.tooltipPeakMeta': '峰值日期：{date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '共 {exact} tokens · {calls} 次呼叫 · 快取命中 {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} 步',
+'profile.editModalTitle': '編輯個人主頁',
+'profile.fieldName': '顯示名稱',
+'profile.fieldNamePlaceholder': '例如：cheng',
+'profile.fieldHandle': '帳號 ID (@handle)',
+'profile.fieldHandlePlaceholder': '例如：vintageghost116',
+'profile.fieldAvatar': '頭像',
+'profile.uploadAvatar': '上傳本機頭像',
+'profile.clearAvatar': '清除頭像',
+'profile.showcaseManageTitle': 'Showcase 作品集卡片',
+'profile.showcaseFieldTitle': '專案標題',
+'profile.showcaseFieldTitlePlaceholder': '例如：WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': '副標題 / 簡介（選填）',
+'profile.showcaseFieldSubtitlePlaceholder': '簡短介紹此專案',
+'profile.showcaseFieldCover': '封面圖片',
+'profile.uploadCover': '上傳封面圖',
+'profile.clearCover': '使用內建漸層封面',
+'profile.showcaseFieldLink': '連結網址（選填）',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': '關聯本機專案（選填）',
+'profile.showcaseNoWorkspace': '不關聯工作區',
+'profile.showcaseFieldAccent': '內建漸層風格',
+'profile.showcaseAddBtn': '新增到作品集',
+'profile.showcaseUpdateBtn': '更新此卡片',
+'profile.showcaseCancelEdit': '取消編輯卡片',
+'profile.showcaseEditItem': '編輯',
+'profile.showcaseRemoveItem': '刪除',
+'profile.saveBtn': '儲存變更',
+'profile.cancelBtn': '取消',
+'profile.savedToast': '個人主頁已儲存',
+'profile.saveFailedToast': '儲存失敗：{error}',
+'profile.imageErrorToast': '圖片讀取失敗，請選擇 PNG/JPG/WebP 圖片',
+'profile.loading': '正在彙整本機歷史 Token 資料…',
+'profile.emptyActivity': '尚無歷史 Token 紀錄',
 });
 return { I18N_MESSAGES_ZH_TW };
 })();
@@ -6110,6 +6259,68 @@ const I18N_MESSAGES_EN_US = Object.freeze({
 'report.mdHeaderTopSteps': '| Step | Time | Model | Speed | TTFT | Context | Cost |',
 'report.mdHeaderProjects': '| Project | Sessions | Calls | Tokens | Cache Hit | Est. Cost |',
 'report.mdHeaderSessions': '| Session | Calls | Tokens | Cache Hit | Est. Cost |',
+
+'nav.profile': 'Profile',
+'profile.title': 'Profile',
+'profile.editBtn': 'Edit profile',
+'profile.fullscreenBtn': 'Full screen',
+'profile.exitFullscreenBtn': 'Monitor',
+'profile.openWebBtn': 'Web view',
+'profile.openWebCopied': 'Copied standalone server command. Run it and open /profile.',
+'profile.refreshBtn': 'Refresh profile',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': 'Add showcase',
+'profile.showcaseEmptyHint': 'Add featured projects or cover artwork to highlight your work.',
+'profile.autoProjectBadge': 'Auto workspace',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': 'Cumulative {val} tokens',
+'profile.tooltipActiveDays': '{days} active days · {calls} calls',
+'profile.tooltipPeakMeta': 'Peak day: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '{exact} total tokens · {calls} calls · {cache}% cache hit',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} steps',
+'profile.editModalTitle': 'Edit Profile Showcase',
+'profile.fieldName': 'Display name',
+'profile.fieldNamePlaceholder': 'e.g. cheng',
+'profile.fieldHandle': 'Handle (@username)',
+'profile.fieldHandlePlaceholder': 'e.g. vintageghost116',
+'profile.fieldAvatar': 'Avatar',
+'profile.uploadAvatar': 'Upload avatar',
+'profile.clearAvatar': 'Clear avatar',
+'profile.showcaseManageTitle': 'Showcase Cards',
+'profile.showcaseFieldTitle': 'Project title',
+'profile.showcaseFieldTitlePlaceholder': 'e.g. WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'Subtitle (optional)',
+'profile.showcaseFieldSubtitlePlaceholder': 'Short project highlight',
+'profile.showcaseFieldCover': 'Cover image',
+'profile.uploadCover': 'Upload cover',
+'profile.clearCover': 'Use built-in gradient',
+'profile.showcaseFieldLink': 'Link URL (optional)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'Link local workspace (optional)',
+'profile.showcaseNoWorkspace': 'No workspace linked',
+'profile.showcaseFieldAccent': 'Built-in gradient style',
+'profile.showcaseAddBtn': 'Add card',
+'profile.showcaseUpdateBtn': 'Update card',
+'profile.showcaseCancelEdit': 'Cancel card edit',
+'profile.showcaseEditItem': 'Edit',
+'profile.showcaseRemoveItem': 'Remove',
+'profile.saveBtn': 'Save changes',
+'profile.cancelBtn': 'Cancel',
+'profile.savedToast': 'Profile saved',
+'profile.saveFailedToast': 'Save failed: {error}',
+'profile.imageErrorToast': 'Failed to load image. Please choose PNG, JPG, or WebP.',
+'profile.loading': 'Aggregating lifetime token history…',
+'profile.emptyActivity': 'No historical token activity yet',
 });
 return { I18N_MESSAGES_EN_US };
 })();
@@ -7429,6 +7640,68 @@ const I18N_MESSAGES_JA_JP = Object.freeze({
 "report.mdHeaderTopSteps": "| ステップ | 時刻 | モデル | 速度 | TTFT | コンテキスト | コスト |",
 "report.mdHeaderProjects": "| プロジェクト | セッション数 | 呼び出し回数 | トークン数 | キャッシュヒット率 | 推定コスト |",
 "report.mdHeaderSessions": "| セッション | 呼び出し回数 | トークン数 | キャッシュヒット率 | 推定コスト |",
+
+'nav.profile': 'プロフィール',
+'profile.title': 'プロフィール',
+'profile.editBtn': '編集',
+'profile.fullscreenBtn': 'フルスクリーン',
+'profile.exitFullscreenBtn': 'モニターへ戻る',
+'profile.openWebBtn': 'Web大画面',
+'profile.openWebCopied': 'スタンドアロン起動コマンドをコピーしました。起動後に /profile を開いてください。',
+'profile.refreshBtn': '更新',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': '作品を追加',
+'profile.showcaseEmptyHint': 'プロジェクトやカバー画像を追加して実績を紹介できます。',
+'profile.autoProjectBadge': '自動検出',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': '累計 {val} tokens',
+'profile.tooltipActiveDays': '{days}日アクティブ · {calls}回呼出',
+'profile.tooltipPeakMeta': 'ピーク日: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '合計 {exact} tokens · {calls}回 · キャッシュ {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps}ステップ',
+'profile.editModalTitle': 'プロフィールを編集',
+'profile.fieldName': '表示名',
+'profile.fieldNamePlaceholder': '例: cheng',
+'profile.fieldHandle': 'ハンドル (@handle)',
+'profile.fieldHandlePlaceholder': '例: vintageghost116',
+'profile.fieldAvatar': 'アバター',
+'profile.uploadAvatar': '画像をアップロード',
+'profile.clearAvatar': 'クリア',
+'profile.showcaseManageTitle': 'Showcase カード',
+'profile.showcaseFieldTitle': 'プロジェクト名',
+'profile.showcaseFieldTitlePlaceholder': '例: WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'サブタイトル（任意）',
+'profile.showcaseFieldSubtitlePlaceholder': '簡単な説明',
+'profile.showcaseFieldCover': 'カバー画像',
+'profile.uploadCover': 'カバーを選択',
+'profile.clearCover': 'グラデーションを使用',
+'profile.showcaseFieldLink': 'リンク URL（任意）',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'ワークスペース紐付け（任意）',
+'profile.showcaseNoWorkspace': '紐付けなし',
+'profile.showcaseFieldAccent': 'グラデーションスタイル',
+'profile.showcaseAddBtn': 'カードを追加',
+'profile.showcaseUpdateBtn': 'カードを更新',
+'profile.showcaseCancelEdit': '編集をキャンセル',
+'profile.showcaseEditItem': '編集',
+'profile.showcaseRemoveItem': '削除',
+'profile.saveBtn': '保存',
+'profile.cancelBtn': 'キャンセル',
+'profile.savedToast': 'プロフィールを保存しました',
+'profile.saveFailedToast': '保存に失敗しました: {error}',
+'profile.imageErrorToast': '画像を読み込めませんでした（PNG/JPG/WebP対応）。',
+'profile.loading': '履歴トークンを集計しています…',
+'profile.emptyActivity': '履歴データがまだありません',
 });
 return { I18N_MESSAGES_JA_JP };
 })();
@@ -8748,6 +9021,68 @@ const I18N_MESSAGES_KO_KR = Object.freeze({
 "report.mdHeaderTopSteps": "| 스텝 | 시간 | 모델 | 속도 | TTFT | 컨텍스트 | 비용 |",
 "report.mdHeaderProjects": "| 프로젝트 | 세션 수 | 호출 수 | 토큰 | 캐시 적중 | 예상 비용 |",
 "report.mdHeaderSessions": "| 세션 | 호출 수 | 토큰 | 캐시 적중 | 예상 비용 |",
+
+'nav.profile': '프로필',
+'profile.title': '프로필',
+'profile.editBtn': '프로필 편집',
+'profile.fullscreenBtn': '전체 화면',
+'profile.exitFullscreenBtn': '모니터로 돌아가기',
+'profile.openWebBtn': '웹 전체화면',
+'profile.openWebCopied': '독립 웹 서버 명령을 복사했습니다. 실행 후 /profile을 여세요.',
+'profile.refreshBtn': '새로고침',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': '쇼케이스 추가',
+'profile.showcaseEmptyHint': '대표 프로젝트와 커버 이미지를 추가해 보세요.',
+'profile.autoProjectBadge': '자동 워크스페이스',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': '누적 {val} tokens',
+'profile.tooltipActiveDays': '{days}일 활성 · {calls}회 호출',
+'profile.tooltipPeakMeta': '최고 기록일: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '총 {exact} tokens · {calls}회 · 캐시 {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps}단계',
+'profile.editModalTitle': '프로필 쇼케이스 편집',
+'profile.fieldName': '표시 이름',
+'profile.fieldNamePlaceholder': '예: cheng',
+'profile.fieldHandle': '핸들 (@handle)',
+'profile.fieldHandlePlaceholder': '예: vintageghost116',
+'profile.fieldAvatar': '아바타',
+'profile.uploadAvatar': '아바타 업로드',
+'profile.clearAvatar': '지우기',
+'profile.showcaseManageTitle': 'Showcase 카드',
+'profile.showcaseFieldTitle': '프로젝트 제목',
+'profile.showcaseFieldTitlePlaceholder': '예: WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': '부제목 (선택)',
+'profile.showcaseFieldSubtitlePlaceholder': '간단한 설명',
+'profile.showcaseFieldCover': '커버 이미지',
+'profile.uploadCover': '커버 업로드',
+'profile.clearCover': '기본 그라데이션 사용',
+'profile.showcaseFieldLink': '링크 URL (선택)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': '워크스페이스 연결 (선택)',
+'profile.showcaseNoWorkspace': '연결 안 함',
+'profile.showcaseFieldAccent': '그라데이션 테마',
+'profile.showcaseAddBtn': '카드 추가',
+'profile.showcaseUpdateBtn': '카드 업데이트',
+'profile.showcaseCancelEdit': '카드 편집 취소',
+'profile.showcaseEditItem': '편집',
+'profile.showcaseRemoveItem': '삭제',
+'profile.saveBtn': '저장',
+'profile.cancelBtn': '취소',
+'profile.savedToast': '프로필이 저장되었습니다',
+'profile.saveFailedToast': '저장 실패: {error}',
+'profile.imageErrorToast': '이미지를 불러올 수 없습니다 (PNG/JPG/WebP).',
+'profile.loading': '전체 토큰 기록을 집계 중…',
+'profile.emptyActivity': '토큰 활동 기록이 없습니다',
 });
 return { I18N_MESSAGES_KO_KR };
 })();
@@ -10067,6 +10402,68 @@ const I18N_MESSAGES_DE_DE = Object.freeze({
 "report.mdHeaderTopSteps": "| Schritt | Zeit | Modell | Tempo | TTFT | Kontext | Kosten |",
 "report.mdHeaderProjects": "| Projekt | Sitzungen | Aufrufe | Tokens | Cache-Treffer | Gesch. Kosten |",
 "report.mdHeaderSessions": "| Sitzung | Aufrufe | Tokens | Cache-Treffer | Gesch. Kosten |",
+
+'nav.profile': 'Profil',
+'profile.title': 'Profil',
+'profile.editBtn': 'Bearbeiten',
+'profile.fullscreenBtn': 'Vollbild',
+'profile.exitFullscreenBtn': 'Monitor',
+'profile.openWebBtn': 'Web-Ansicht',
+'profile.openWebCopied': 'Startbefehl kopiert. Nach dem Start /profile öffnen.',
+'profile.refreshBtn': 'Aktualisieren',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': 'Projekt hinzufügen',
+'profile.showcaseEmptyHint': 'Füge ausgewählte Projekte oder Coverbilder hinzu.',
+'profile.autoProjectBadge': 'Auto-Workspace',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': 'Kumuliert {val} tokens',
+'profile.tooltipActiveDays': '{days} aktive Tage · {calls} Aufrufe',
+'profile.tooltipPeakMeta': 'Spitzentag: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '{exact} Tokens gesamt · {calls} Aufrufe · {cache}% Cache',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} Schritte',
+'profile.editModalTitle': 'Profil-Showcase bearbeiten',
+'profile.fieldName': 'Anzeigename',
+'profile.fieldNamePlaceholder': 'z. B. cheng',
+'profile.fieldHandle': 'Handle (@username)',
+'profile.fieldHandlePlaceholder': 'z. B. vintageghost116',
+'profile.fieldAvatar': 'Avatar',
+'profile.uploadAvatar': 'Avatar hochladen',
+'profile.clearAvatar': 'Entfernen',
+'profile.showcaseManageTitle': 'Showcase-Karten',
+'profile.showcaseFieldTitle': 'Projekttitel',
+'profile.showcaseFieldTitlePlaceholder': 'z. B. WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'Untertitel (optional)',
+'profile.showcaseFieldSubtitlePlaceholder': 'Kurze Projektbeschreibung',
+'profile.showcaseFieldCover': 'Titelbild',
+'profile.uploadCover': 'Bild hochladen',
+'profile.clearCover': 'Standardverlauf nutzen',
+'profile.showcaseFieldLink': 'Link-URL (optional)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'Workspace verknüpfen (optional)',
+'profile.showcaseNoWorkspace': 'Kein Workspace',
+'profile.showcaseFieldAccent': 'Verlaufsstil',
+'profile.showcaseAddBtn': 'Karte hinzufügen',
+'profile.showcaseUpdateBtn': 'Karte aktualisieren',
+'profile.showcaseCancelEdit': 'Bearbeitung abbrechen',
+'profile.showcaseEditItem': 'Bearbeiten',
+'profile.showcaseRemoveItem': 'Entfernen',
+'profile.saveBtn': 'Speichern',
+'profile.cancelBtn': 'Abbrechen',
+'profile.savedToast': 'Profil gespeichert',
+'profile.saveFailedToast': 'Speichern fehlgeschlagen: {error}',
+'profile.imageErrorToast': 'Bild konnte nicht geladen werden (PNG/JPG/WebP).',
+'profile.loading': 'Token-Verlauf wird berechnet…',
+'profile.emptyActivity': 'Noch keine Token-Aktivität',
 });
 return { I18N_MESSAGES_DE_DE };
 })();
@@ -11386,6 +11783,68 @@ const I18N_MESSAGES_FR_FR = Object.freeze({
 "report.mdHeaderTopSteps": "| Étape | Heure | Modèle | Vitesse | TTFT | Contexte | Coût |",
 "report.mdHeaderProjects": "| Projet | Sessions | Appels | Tokens | Taux cache | Coût est. |",
 "report.mdHeaderSessions": "| Session | Appels | Tokens | Taux cache | Coût est. |",
+
+'nav.profile': 'Profil',
+'profile.title': 'Profil',
+'profile.editBtn': 'Modifier',
+'profile.fullscreenBtn': 'Plein écran',
+'profile.exitFullscreenBtn': 'Moniteur',
+'profile.openWebBtn': 'Vue Web',
+'profile.openWebCopied': 'Commande copiée. Lancez-la puis ouvrez /profile.',
+'profile.refreshBtn': 'Actualiser',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': 'Ajouter un projet',
+'profile.showcaseEmptyHint': 'Ajoutez vos projets phares ou visuels de couverture.',
+'profile.autoProjectBadge': 'Espace auto',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': 'Cumul {val} tokens',
+'profile.tooltipActiveDays': '{days} jours actifs · {calls} appels',
+'profile.tooltipPeakMeta': 'Jour record : {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': '{exact} tokens · {calls} appels · {cache}% cache',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} étapes',
+'profile.editModalTitle': 'Modifier le profil',
+'profile.fieldName': 'Nom affiché',
+'profile.fieldNamePlaceholder': 'ex. cheng',
+'profile.fieldHandle': 'Identifiant (@handle)',
+'profile.fieldHandlePlaceholder': 'ex. vintageghost116',
+'profile.fieldAvatar': 'Avatar',
+'profile.uploadAvatar': 'Importer un avatar',
+'profile.clearAvatar': 'Effacer',
+'profile.showcaseManageTitle': 'Cartes Showcase',
+'profile.showcaseFieldTitle': 'Titre du projet',
+'profile.showcaseFieldTitlePlaceholder': 'ex. WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'Sous-titre (optionnel)',
+'profile.showcaseFieldSubtitlePlaceholder': 'Courte description',
+'profile.showcaseFieldCover': 'Image de couverture',
+'profile.uploadCover': 'Importer une image',
+'profile.clearCover': 'Utiliser un dégradé',
+'profile.showcaseFieldLink': 'Lien URL (optionnel)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'Lier un espace local (optionnel)',
+'profile.showcaseNoWorkspace': 'Aucun espace lié',
+'profile.showcaseFieldAccent': 'Style de dégradé',
+'profile.showcaseAddBtn': 'Ajouter la carte',
+'profile.showcaseUpdateBtn': 'Mettre à jour',
+'profile.showcaseCancelEdit': 'Annuler',
+'profile.showcaseEditItem': 'Modifier',
+'profile.showcaseRemoveItem': 'Supprimer',
+'profile.saveBtn': 'Enregistrer',
+'profile.cancelBtn': 'Annuler',
+'profile.savedToast': 'Profil enregistré',
+'profile.saveFailedToast': 'Échec : {error}',
+'profile.imageErrorToast': 'Impossible de lire cette image (PNG/JPG/WebP).',
+'profile.loading': 'Calcul de l’historique des tokens…',
+'profile.emptyActivity': 'Aucune activité token pour le moment',
 });
 return { I18N_MESSAGES_FR_FR };
 })();
@@ -12730,6 +13189,68 @@ const I18N_MESSAGES_VI_VN = Object.freeze({
 'report.mdHeaderTopSteps': '| Bước | Thời gian | Model | Tốc độ | TTFT | Context | Chi phí |',
 'report.mdHeaderProjects': '| Dự án | Số phiên | Lượt gọi | Token | Cache Hit | Chi phí ước tính |',
 'report.mdHeaderSessions': '| Phiên | Lượt gọi | Token | Cache Hit | Chi phí ước tính |',
+
+'nav.profile': 'Hồ sơ',
+'profile.title': 'Hồ sơ',
+'profile.editBtn': 'Chỉnh sửa',
+'profile.fullscreenBtn': 'Toàn màn hình',
+'profile.exitFullscreenBtn': 'Quay lại giám sát',
+'profile.openWebBtn': 'Màn hình Web',
+'profile.openWebCopied': 'Đã sao chép lệnh khởi chạy Web. Mở /profile sau khi chạy.',
+'profile.refreshBtn': 'Làm mới',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': 'Thêm dự án',
+'profile.showcaseEmptyHint': 'Thêm dự án nổi bật hoặc ảnh bìa để trưng bày.',
+'profile.autoProjectBadge': 'Tự động phát hiện',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': 'Tích lũy {val} tokens',
+'profile.tooltipActiveDays': '{days} ngày hoạt động · {calls} lượt gọi',
+'profile.tooltipPeakMeta': 'Ngày cao điểm: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': 'Tổng {exact} tokens · {calls} lượt · cache {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} bước',
+'profile.editModalTitle': 'Chỉnh sửa hồ sơ Showcase',
+'profile.fieldName': 'Tên hiển thị',
+'profile.fieldNamePlaceholder': 'VD: cheng',
+'profile.fieldHandle': 'Định danh (@handle)',
+'profile.fieldHandlePlaceholder': 'VD: vintageghost116',
+'profile.fieldAvatar': 'Ảnh đại diện',
+'profile.uploadAvatar': 'Tải ảnh đại diện',
+'profile.clearAvatar': 'Xóa ảnh',
+'profile.showcaseManageTitle': 'Thẻ Showcase',
+'profile.showcaseFieldTitle': 'Tên dự án',
+'profile.showcaseFieldTitlePlaceholder': 'VD: WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'Mô tả ngắn (tùy chọn)',
+'profile.showcaseFieldSubtitlePlaceholder': 'Giới thiệu ngắn',
+'profile.showcaseFieldCover': 'Ảnh bìa',
+'profile.uploadCover': 'Tải ảnh bìa',
+'profile.clearCover': 'Dùng nền gradient',
+'profile.showcaseFieldLink': 'Đường dẫn URL (tùy chọn)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'Liên kết workspace (tùy chọn)',
+'profile.showcaseNoWorkspace': 'Không liên kết',
+'profile.showcaseFieldAccent': 'Kiểu gradient',
+'profile.showcaseAddBtn': 'Thêm thẻ',
+'profile.showcaseUpdateBtn': 'Cập nhật thẻ',
+'profile.showcaseCancelEdit': 'Hủy sửa thẻ',
+'profile.showcaseEditItem': 'Sửa',
+'profile.showcaseRemoveItem': 'Xóa',
+'profile.saveBtn': 'Lưu thay đổi',
+'profile.cancelBtn': 'Hủy',
+'profile.savedToast': 'Đã lưu hồ sơ',
+'profile.saveFailedToast': 'Lưu thất bại: {error}',
+'profile.imageErrorToast': 'Không đọc được ảnh (hỗ trợ PNG/JPG/WebP).',
+'profile.loading': 'Đang tổng hợp lịch sử token…',
+'profile.emptyActivity': 'Chưa có dữ liệu token',
 });
 return { I18N_MESSAGES_VI_VN };
 })();
@@ -14074,6 +14595,68 @@ const I18N_MESSAGES_RU_RU = Object.freeze({
 'report.mdHeaderTopSteps': '| Шаг | Время | Модель | Скорость | TTFT | Контекст | Цена |',
 'report.mdHeaderProjects': '| Проект | Сессии | Вызовы | Токены | Кэш-хит | Оценка |',
 'report.mdHeaderSessions': '| Сессия | Вызовы | Токены | Кэш-хит | Оценка |',
+
+'nav.profile': 'Профиль',
+'profile.title': 'Профиль',
+'profile.editBtn': 'Изменить',
+'profile.fullscreenBtn': 'На весь экран',
+'profile.exitFullscreenBtn': 'Монитор',
+'profile.openWebBtn': 'Веб-экран',
+'profile.openWebCopied': 'Команда скопирована. Запустите сервер и откройте /profile.',
+'profile.refreshBtn': 'Обновить',
+'profile.lifetimeTokens': 'Lifetime tokens',
+'profile.peakTokens': 'Peak tokens',
+'profile.longestTask': 'Longest task',
+'profile.longestStreak': 'Longest streak',
+'profile.currentStreak': 'Current streak',
+'profile.daysValue': '{n} days',
+'profile.tokensUnit': '{val} tokens',
+'profile.showcaseTitle': 'Showcase',
+'profile.addShowcase': 'Добавить проект',
+'profile.showcaseEmptyHint': 'Добавьте избранные проекты и обложки для витрины.',
+'profile.autoProjectBadge': 'Авто-проект',
+'profile.activityTitle': 'Token activity',
+'profile.tabDaily': 'Daily',
+'profile.tabWeekly': 'Weekly',
+'profile.tabCumulative': 'Cumulative',
+'profile.tooltipCumulative': 'Накоплено {val} tokens',
+'profile.tooltipActiveDays': '{days} активных дн. · {calls} вызовов',
+'profile.tooltipPeakMeta': 'Пиковый день: {date} · {exact} tokens',
+'profile.tooltipLifetimeMeta': 'Всего {exact} tokens · {calls} вызовов · кэш {cache}%',
+'profile.tooltipLongestTaskMeta': '{title} · {steps} шагов',
+'profile.editModalTitle': 'Редактировать профиль',
+'profile.fieldName': 'Имя',
+'profile.fieldNamePlaceholder': 'Напр.: cheng',
+'profile.fieldHandle': 'Хэндл (@handle)',
+'profile.fieldHandlePlaceholder': 'Напр.: vintageghost116',
+'profile.fieldAvatar': 'Аватар',
+'profile.uploadAvatar': 'Загрузить аватар',
+'profile.clearAvatar': 'Очистить',
+'profile.showcaseManageTitle': 'Карточки Showcase',
+'profile.showcaseFieldTitle': 'Название проекта',
+'profile.showcaseFieldTitlePlaceholder': 'Напр.: WELCOME TO VICE CITY.',
+'profile.showcaseFieldSubtitle': 'Подзаголовок (необяз.)',
+'profile.showcaseFieldSubtitlePlaceholder': 'Краткое описание',
+'profile.showcaseFieldCover': 'Обложка',
+'profile.uploadCover': 'Загрузить обложку',
+'profile.clearCover': 'Встроенный градиент',
+'profile.showcaseFieldLink': 'Ссылка URL (необяз.)',
+'profile.showcaseFieldLinkPlaceholder': 'https://github.com/...',
+'profile.showcaseFieldWorkspace': 'Связать workspace (необяз.)',
+'profile.showcaseNoWorkspace': 'Не связывать',
+'profile.showcaseFieldAccent': 'Стиль градиента',
+'profile.showcaseAddBtn': 'Добавить карточку',
+'profile.showcaseUpdateBtn': 'Обновить карточку',
+'profile.showcaseCancelEdit': 'Отмена',
+'profile.showcaseEditItem': 'Изменить',
+'profile.showcaseRemoveItem': 'Удалить',
+'profile.saveBtn': 'Сохранить',
+'profile.cancelBtn': 'Отмена',
+'profile.savedToast': 'Профиль сохранён',
+'profile.saveFailedToast': 'Ошибка сохранения: {error}',
+'profile.imageErrorToast': 'Не удалось прочитать изображение (PNG/JPG/WebP).',
+'profile.loading': 'Агрегация истории токенов…',
+'profile.emptyActivity': 'История токенов пока пуста',
 });
 return { I18N_MESSAGES_RU_RU };
 })();
@@ -17555,6 +18138,94 @@ return colorMap;
 return { formatShortMonthName, formatShortWeekdayName, formatMetric, formatSpeedMetric, formatCachePct, formatPctNumber, getSpeedToneClass, getCacheToneClass, getStepCostToneClass, getTtftToneClass, formatTokens, formatTokensPrecise, formatCompactBytes, formatCnyApprox, formatSecondaryCostApprox, formatFxRateCaption, formatDateSpanBadge, formatTrendSlotFullLabel, formatUsd, speedReasonText, formatAnomalyKindLabel, formatAnomalyTagText, resolveModelAnomalySummary, formatStepAnomalyInlineSummary, buildStepAnomalyDiagnostic, buildStepCompactionDiagnostic, buildStepRevertedDiagnostic, hasStepSafetyReview, buildStepSafetyReviewDiagnostic, buildStepSafetyReviewInlineRow, formatTimingDetailSec, hasStepTimingData, buildStepTimingDiagnostic, buildModelAnomalyDiagnostic, sampleSummary, formatCountdown, formatCompactDateTime, formatElapsedSec, stripVendorModelPrefix, resolveModelDisplayInfo, mergeModelsByDisplayName, getAgentBadgeClass, formatQuotaPoolLabel, formatAgentBadgeText, formatAgentLabel, formatConversationMeta, formatLiveActivityLabel, formatLiveActivityDetail, getTaskStepsSignature, formatLiveTaskStepsProgress, getCanonicalModelColorSeed, resolveDeterministicModelColor, buildDeterministicModelColorMap };
 })();
 
+// --- src/core/profileFormatters.js ---
+const { formatProfileTokens, formatProfileDuration, formatProfileMonthAxis, formatProfileDayLabel, formatProfileWeekRange } = (() => {
+function stripTrailingDotZero(str){
+return String(str).replace(/\.0$/,'');
+}
+
+function formatProfileTokens(rawTokens,locale = getEffectiveLocale()){
+const n = Number(rawTokens);
+if(!Number.isFinite(n)|| n <= 0)return '0';
+const loc = String(locale || 'zh-CN');
+if(loc === 'zh-CN' || loc === 'zh-TW'){
+const unitYi = loc === 'zh-TW' ? '億' : '亿';
+const unitWan = loc === 'zh-TW' ? '萬' : '万';
+if(n >= 1e8){
+const val = n / 1e8;
+return `${val >= 1000 ? Math.round(val): stripTrailingDotZero(val.toFixed(1))}${unitYi}`;
+}
+if(n >= 1e4){
+const val = n / 1e4;
+return `${val >= 100 ? Math.round(val): stripTrailingDotZero(val.toFixed(1))}${unitWan}`;
+}
+return Math.round(n).toLocaleString('en-US');
+}
+if(n >= 1e9){
+return `${stripTrailingDotZero((n / 1e9).toFixed(1))}B`;
+}
+if(n >= 1e6){
+return `${stripTrailingDotZero((n / 1e6).toFixed(1))}M`;
+}
+if(n >= 1e3){
+return `${stripTrailingDotZero((n / 1e3).toFixed(1))}K`;
+}
+return String(Math.round(n));
+}
+
+function formatProfileDuration(durationMs){
+const ms = Number(durationMs);
+if(!Number.isFinite(ms)|| ms <= 0)return '0m';
+const totalMins = Math.floor(ms / 60_000);
+if(totalMins < 1)return '<1m';
+const days = Math.floor(totalMins /(24 * 60));
+const hours = Math.floor((totalMins %(24 * 60))/ 60);
+const mins = totalMins % 60;
+if(days > 0){
+return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+}
+if(hours > 0){
+return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+}
+return `${mins}m`;
+}
+
+function formatProfileMonthAxis(month,locale = getEffectiveLocale()){
+const m = Number(month);
+if(!(m >= 1 && m <= 12))return '';
+const loc = String(locale || 'zh-CN');
+if(loc === 'zh-CN' || loc === 'zh-TW' || loc === 'ja-JP'){
+return `${m}月`;
+}
+if(loc === 'ko-KR'){
+return `${m}월`;
+}
+return formatShortMonthName(m - 1,loc,{stripTrailingDot: true});
+}
+
+function formatProfileDayLabel(month,day,locale = getEffectiveLocale()){
+const m = Number(month);
+const d = Number(day);
+if(!(m >= 1 && m <= 12 && d >= 1 && d <= 31))return '';
+const loc = String(locale || 'zh-CN');
+if(loc === 'zh-CN' || loc === 'zh-TW' || loc === 'ja-JP'){
+return `${m}月${d}日`;
+}
+if(loc === 'ko-KR'){
+return `${m}월 ${d}일`;
+}
+return `${formatShortMonthName(m - 1,loc,{stripTrailingDot: true})} ${d}`;
+}
+
+function formatProfileWeekRange(weekObj,locale = getEffectiveLocale()){
+if(!weekObj)return '';
+const startStr = formatProfileDayLabel(weekObj.startMonth,weekObj.startDay,locale);
+const endStr = formatProfileDayLabel(weekObj.endMonth,weekObj.endDay,locale);
+return startStr === endStr ? startStr : `${startStr} – ${endStr}`;
+}
+return { formatProfileTokens, formatProfileDuration, formatProfileMonthAxis, formatProfileDayLabel, formatProfileWeekRange };
+})();
+
 // --- src/core/stepInspector.js ---
 const { STEP_LOW_CACHE_MIN_PROMPT_TOKENS, STEP_LOW_CACHE_MAX_PCT, STEP_SLOW_TTFT_MIN_SEC, getStepSelectionKey, isLowCacheStep, isSlowTtftStep, computeStepQuickChipCounts, filterStepsBySearchAndChip, findPrevAgentContextTokens, computeStepTimingWaterfall, buildStepDiagnosticMarkdown, copyPlainTextToClipboard, createCopiedFeedbackController } = (() => {
 const STEP_LOW_CACHE_MIN_PROMPT_TOKENS = 2000;
@@ -20461,6 +21132,7 @@ return[
 {value: 'overview',label: t('nav.overview'),icon: 'pulse'},
 {value: 'consumption',label: t('nav.consumption'),icon: 'chart-bar'},
 {value: 'steps',label: t('nav.steps'),icon: 'table'},
+{value: 'profile',label: t('nav.profile'),icon: 'user'},
 {value: 'settings',label: t('nav.settings'),icon: 'sliders'},
 ];
 }
@@ -20502,6 +21174,186 @@ function getVisibleMonitorView(state = uiStore.getState()){
 return state.monitorVisible ? state.activeView : null;
 }
 return { getViewTabs, uiStore, showUiToast, dismissUiToast, getVisibleMonitorView };
+})();
+
+// --- src/store/profileStore.js ---
+const { profileStore, fetchProfile, saveProfile, compressImageFileToDataUrl, setProfileFullscreen } = (() => {
+const profileStore = createReactiveStore({
+data: null,
+loading: false,
+saving: false,
+error: '',
+activityMode: 'daily',
+fullscreen: false,
+editorOpen: false,
+editingShowcaseId: '',
+});
+let inFlightProfileFetch = null;
+
+async function fetchProfile({force = false} ={}){
+if(!force && inFlightProfileFetch){
+return inFlightProfileFetch;
+}
+profileStore.setState({loading: true,error: ''});
+const qs = force ? '?force=1' : '';
+const req = callSidecarApi(`/api/profile${qs}`,{
+method: 'GET',
+cdpTimeoutMs: force ? 12000 : 8000,
+})
+.then((res)=>{
+if(res && typeof res === 'object' && res.ok !== false){
+profileStore.setState({
+data: res,
+loading: false,
+error: '',
+});
+return res;
+}
+throw new Error(res?.error || 'Failed to load profile');
+})
+.catch((err)=>{
+profileStore.setState({
+loading: false,
+error: err?.message || 'Failed to load profile',
+});
+return null;
+})
+.finally(()=>{
+if(inFlightProfileFetch === req){
+inFlightProfileFetch = null;
+}
+});
+inFlightProfileFetch = req;
+return req;
+}
+
+async function saveProfile(patch){
+profileStore.setState({saving: true,error: ''});
+try{
+const res = await callSidecarApi('/api/profile',{
+method: 'POST',
+body: patch,
+cdpTimeoutMs: 12000,
+});
+if(res && res.ok !== false){
+profileStore.setState({
+data: res,
+saving: false,
+error: '',
+});
+return{ok: true,data: res};
+}
+throw new Error(res?.error || 'Failed to save profile');
+} catch(err){
+const msg = err?.message || 'Failed to save profile';
+profileStore.setState({saving: false,error: msg});
+return{ok: false,error: msg};
+}
+}
+
+function compressImageFileToDataUrl(
+file,
+{maxWidth = 960,maxHeight = 600,squareCrop = false,quality = 0.86} ={}
+){
+return new Promise((resolve,reject)=>{
+if(!file || typeof FileReader === 'undefined'){
+reject(new Error('FileReader unavailable'));
+return;
+}
+const reader = new FileReader();
+reader.onerror =()=> reject(new Error('Failed to read image file'));
+reader.onload =()=>{
+const rawUrl = String(reader.result || '');
+if(!rawUrl.startsWith('data:image/')){
+reject(new Error('Invalid image format'));
+return;
+}
+if(typeof Image === 'undefined' || typeof document === 'undefined'){
+resolve(rawUrl);
+return;
+}
+const img = new Image();
+img.onerror =()=> reject(new Error('Failed to decode image'));
+img.onload =()=>{
+try{
+const nw = img.naturalWidth || img.width || 1;
+const nh = img.naturalHeight || img.height || 1;
+let sx = 0;
+let sy = 0;
+let sw = nw;
+let sh = nh;
+let dw = nw;
+let dh = nh;
+if(squareCrop){
+const side = Math.min(nw,nh);
+sx = Math.floor((nw - side)/ 2);
+sy = Math.floor((nh - side)/ 2);
+sw = side;
+sh = side;
+const targetSide = Math.min(side,maxWidth,maxHeight);
+dw = targetSide;
+dh = targetSide;
+} else{
+const ratio = Math.min(1,maxWidth / nw,maxHeight / nh);
+dw = Math.max(1,Math.round(nw * ratio));
+dh = Math.max(1,Math.round(nh * ratio));
+}
+const canvas = document.createElement('canvas');
+canvas.width = dw;
+canvas.height = dh;
+const ctx = canvas.getContext('2d');
+if(!ctx){
+resolve(rawUrl);
+return;
+}
+ctx.drawImage(img,sx,sy,sw,sh,0,0,dw,dh);
+const mime = squareCrop ? 'image/png' : 'image/jpeg';
+let out = canvas.toDataURL(mime,quality);
+if(out.length > 500_000){
+out = canvas.toDataURL('image/jpeg',0.78);
+}
+resolve(out);
+} catch(err){
+reject(err);
+}
+};
+img.src = rawUrl;
+};
+reader.readAsDataURL(file);
+});
+}
+function setProfileFullscreen(nextVal,{syncUrl = true} ={}){
+const active = Boolean(nextVal);
+profileStore.setState({fullscreen: active});
+const inOverlay = isWindowOverlayMode();
+if(!inOverlay && typeof document !== 'undefined' && document.documentElement){
+if(active){
+document.documentElement.setAttribute('data-profile-fullscreen','true');
+} else{
+document.documentElement.removeAttribute('data-profile-fullscreen');
+}
+}
+if(
+syncUrl &&
+!inOverlay &&
+typeof window !== 'undefined' &&
+window.history &&
+typeof window.history.replaceState === 'function' &&
+!window.sidecar?.fetch
+){
+try{
+const curPath = String(window.location?.pathname || '/');
+if(active && curPath !== '/profile'){
+window.history.replaceState(null,'','/profile');
+} else if(!active &&(curPath === '/profile' || curPath === '/profile/')){
+window.history.replaceState(null,'','/');
+}
+} catch{
+
+}
+}
+}
+return { profileStore, fetchProfile, saveProfile, compressImageFileToDataUrl, setProfileFullscreen };
 })();
 
 // --- src/core/fileExportClient.js ---
@@ -56968,13 +57820,1438 @@ autoUpdateSelect: generalTab.refs.autoUpdateSelect,
 return { SHOW_ACCOUNT_TAB, SettingsView };
 })();
 
+// --- src/views/ProfileView.js ---
+const { ProfileView } = (() => {
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SHOWCASE_ACCENT_OPTIONS = Object.freeze([
+{value: 'sunset',label: 'Sunset'},
+{value: 'ocean',label: 'Ocean'},
+{value: 'midnight',label: 'Midnight'},
+{value: 'aurora',label: 'Aurora'},
+{value: 'ember',label: 'Ember'},
+{value: 'violet',label: 'Violet'},
+]);
+function isStandaloneWebRuntime(){
+return(
+typeof window !== 'undefined' &&
+!window.sidecar?.fetch &&
+!isWindowOverlayMode()
+);
+}
+function createSvgEl(tag,attrs ={}){
+const el = document.createElementNS(SVG_NS,tag);
+for(const[k,v]of Object.entries(attrs)){
+if(v !== undefined && v !== null){
+el.setAttribute(k,String(v));
+}
+}
+return el;
+}
+function formatExactNumber(n){
+const num = Number(n);
+if(!Number.isFinite(num)|| num <= 0)return '0';
+return Math.round(num).toLocaleString('en-US');
+}
+function resolveInitialChar(name){
+const clean = String(name || '').trim();
+if(!clean)return 'A';
+return clean.slice(0,1).toUpperCase();
+}
+function replaceElementChildren(parentEl,nodes =[]){
+if(!parentEl)return;
+if(typeof parentEl.replaceChildren === 'function'){
+parentEl.replaceChildren(...nodes);
+return;
+}
+while(parentEl.firstChild){
+parentEl.removeChild(parentEl.firstChild);
+}
+for(const node of nodes){
+if(node)parentEl.appendChild(node);
+}
+}
+const ProfileView = defineComponent({
+name: 'ProfileView',
+setup({onCleanup}){
+let hasInitialFetched = false;
+let lastAutoScrolledSig = '';
+
+const modeSwitchIcon = createSvgIcon('maximize',{size: 13});
+const modeSwitchText = h('span');
+const modeSwitchBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-action-btn',
+onClick:()=>{
+const st = profileStore.getState();
+setProfileFullscreen(!st.fullscreen,{syncUrl: isStandaloneWebRuntime()});
+},
+},
+[modeSwitchIcon,modeSwitchText]
+);
+const openWebIcon = createSvgIcon('external-link',{size: 13});
+const openWebText = h('span',{text: t('profile.openWebBtn')});
+const openWebBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-action-btn',
+hidden: isStandaloneWebRuntime(),
+onClick:()=>{
+const st = profileStore.getState();
+const port = Number(st.data?.standalonePort || 0);
+if(port > 0){
+const url = `http://127.0.0.1:${port}/profile`;
+try{
+window.open(url,'_blank','noopener,noreferrer');
+} catch{
+void copyTextWithFeedback(url,url);
+}
+return;
+}
+const cmd = 'node sidecars/panel/standalone.mjs --port 8787';
+void copyTextWithFeedback(cmd,t('profile.openWebCopied'));
+},
+},
+[openWebIcon,openWebText]
+);
+const editProfileBtnText = h('span',{text: t('profile.editBtn')});
+const editProfileBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-action-btn',
+onClick:()=> openEditor(''),
+},
+[createSvgIcon('edit',{size: 13}),editProfileBtnText]
+);
+const refreshBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-action-btn is-icon-only',
+'aria-label': t('profile.refreshBtn'),
+title: t('profile.refreshBtn'),
+onClick:()=>{
+void fetchProfile({force: true});
+},
+},
+[createSvgIcon('refresh',{size: 13})]
+);
+const topActionsEl = h('div',{className: 'profile-top-actions'},[
+modeSwitchBtn,
+openWebBtn,
+editProfileBtn,
+refreshBtn,
+]);
+
+const avatarImgEl = h('img',{
+className: 'profile-avatar-img',
+alt: 'Avatar',
+hidden: true,
+});
+const avatarFallbackEl = h('span',{className: 'profile-avatar-fallback',text: 'A'});
+const avatarOverlayEl = h('span',{className: 'profile-avatar-hover','aria-hidden': 'true'},[
+createSvgIcon('edit',{size: 16}),
+]);
+const avatarBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-avatar-btn',
+title: t('profile.editBtn'),
+onClick:()=> openEditor(''),
+},
+[avatarImgEl,avatarFallbackEl,avatarOverlayEl]
+);
+const displayNameEl = h('h1',{className: 'profile-display-name',text: 'Antigravity'});
+const handleEl = h('div',{className: 'profile-handle',text: '@antigravity'});
+const heroEl = h('section',{className: 'profile-hero'},[
+avatarBtn,
+displayNameEl,
+handleEl,
+]);
+
+function createStatCell(labelKey){
+const valueEl = h('div',{className: 'profile-stat-value',text: '—'});
+const labelEl = h('div',{className: 'profile-stat-label',text: t(labelKey)});
+const cellEl = h('div',{className: 'profile-stat-cell'},[valueEl,labelEl]);
+return{cellEl,valueEl,labelEl,labelKey};
+}
+const statLifetime = createStatCell('profile.lifetimeTokens');
+const statPeak = createStatCell('profile.peakTokens');
+const statLongestTask = createStatCell('profile.longestTask');
+const statLongestStreak = createStatCell('profile.longestStreak');
+const statCurrentStreak = createStatCell('profile.currentStreak');
+const allStatCells =[
+statLifetime,
+statPeak,
+statLongestTask,
+statLongestStreak,
+statCurrentStreak,
+];
+const statsPillEl = h('section',{className: 'profile-stats-pill','aria-label': 'Career stats'},[
+statLifetime.cellEl,
+statPeak.cellEl,
+statLongestTask.cellEl,
+statLongestStreak.cellEl,
+statCurrentStreak.cellEl,
+]);
+
+const showcaseHeadingEl = h('h2',{
+className: 'profile-section-title',
+text: t('profile.showcaseTitle'),
+});
+const addShowcaseInlineText = h('span',{text: t('profile.addShowcase')});
+const addShowcaseInlineBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-ghost-link',
+onClick:()=> openEditor('__new__'),
+},
+[createSvgIcon('plus',{size: 12}),addShowcaseInlineText]
+);
+const showcaseGridEl = h('div',{className: 'profile-showcase-grid'});
+const showcaseSectionEl = h('section',{className: 'profile-section profile-showcase-section'},[
+h('div',{className: 'profile-section-head'},[showcaseHeadingEl,addShowcaseInlineBtn]),
+showcaseGridEl,
+]);
+
+const activityHeadingEl = h('h2',{
+className: 'profile-section-title',
+text: t('profile.activityTitle'),
+});
+const activityTabButtons ={};
+const ACTIVITY_TABS =[
+{key: 'daily',labelKey: 'profile.tabDaily'},
+{key: 'weekly',labelKey: 'profile.tabWeekly'},
+{key: 'cumulative',labelKey: 'profile.tabCumulative'},
+];
+const activityTabsEl = h(
+'div',
+{className: 'profile-activity-tabs',role: 'tablist'},
+ACTIVITY_TABS.map((tab)=>{
+const btn = h('button',{
+type: 'button',
+role: 'tab',
+className: 'profile-activity-tab',
+text: t(tab.labelKey),
+onClick:()=>{
+if(profileStore.getState().activityMode !== tab.key){
+hideActivityTooltip();
+profileStore.setState({activityMode: tab.key});
+}
+},
+});
+activityTabButtons[tab.key]={btn,labelKey: tab.labelKey};
+return btn;
+})
+);
+const tooltipDateEl = h('div',{className: 'profile-tip-date'});
+const tooltipValEl = h('div',{className: 'profile-tip-val'});
+const tooltipSubEl = h('div',{className: 'profile-tip-sub',hidden: true});
+const activityTooltipEl = h(
+'div',
+{className: 'profile-activity-tooltip',role: 'tooltip',hidden: true},
+[tooltipDateEl,tooltipValEl,tooltipSubEl]
+);
+const activityCanvasHostEl = h('div',{className: 'profile-activity-canvas-host'});
+const activityBodyEl = h('div',{className: 'profile-activity-body'},[
+activityCanvasHostEl,
+activityTooltipEl,
+]);
+const activitySectionEl = h('section',{className: 'profile-section profile-activity-section'},[
+h('div',{className: 'profile-section-head'},[activityHeadingEl,activityTabsEl]),
+activityBodyEl,
+]);
+const loadingNoticeEl = h('div',{
+className: 'profile-loading-hint',
+hidden: true,
+text: t('profile.loading'),
+});
+const stageInnerEl = h('div',{className: 'profile-stage-inner'},[
+topActionsEl,
+heroEl,
+statsPillEl,
+loadingNoticeEl,
+showcaseSectionEl,
+activitySectionEl,
+]);
+const scrollContentEl = h('div',{className: 'profile-scroll-content'},[stageInnerEl]);
+const viewScrollbar = CustomScrollbar({
+className: 'profile-view-scroll',
+contentEl: scrollContentEl,
+});
+
+function hideActivityTooltip(){
+patchAttr(activityTooltipEl,'hidden',true);
+}
+function showActivityTooltipAt(anchorX,anchorY,{dateText,valText,subText = ''}){
+patchText(tooltipDateEl,dateText);
+patchText(tooltipValEl,valText);
+const hasSub = Boolean(subText);
+patchAttr(tooltipSubEl,'hidden',!hasSub);
+if(hasSub)patchText(tooltipSubEl,subText);
+patchAttr(activityTooltipEl,'hidden',false);
+const hostRect = activityBodyEl.getBoundingClientRect?.();
+const tipRect = activityTooltipEl.getBoundingClientRect?.();
+const hostW = hostRect?.width || 680;
+const tipW = tipRect?.width || 130;
+const tipH = tipRect?.height || 52;
+const halfW = tipW / 2;
+const clampedX = Math.max(halfW + 4,Math.min(hostW - halfW - 4,anchorX));
+let topY = anchorY - tipH - 12;
+if(topY < -tipH - 18){
+topY = anchorY + 14;
+}
+activityTooltipEl.style.left = `${Math.round(clampedX)}px`;
+activityTooltipEl.style.top = `${Math.round(topY)}px`;
+}
+function positionTooltipForElement(targetEl,payload){
+const hostRect = activityBodyEl.getBoundingClientRect?.();
+const elRect = targetEl?.getBoundingClientRect?.();
+if(!hostRect || !elRect)return;
+const cx = elRect.left - hostRect.left + elRect.width / 2;
+const cy = elRect.top - hostRect.top;
+showActivityTooltipAt(cx,cy,payload);
+}
+
+function buildMonthAxisEl(monthLabels,totalWeeks,locale){
+const weeks = Math.max(1,Number(totalWeeks)|| 53);
+const axisEl = h('div',{className: 'profile-hm-months'});
+for(const item of Array.isArray(monthLabels)? monthLabels :[]){
+const pct = Math.min(95.5,(item.weekIndex / weeks)* 100);
+const lbl = h('span',{
+className: 'profile-hm-month-lbl',
+text: formatProfileMonthAxis(item.month,locale),
+});
+lbl.style.left = `${pct.toFixed(3)}%`;
+axisEl.appendChild(lbl);
+}
+return axisEl;
+}
+
+function renderDailyHeatmap(heatmap,locale){
+const weeks = Math.max(1,Number(heatmap?.weeks)|| 53);
+const daily = Array.isArray(heatmap?.daily)? heatmap.daily :[];
+const gridEl = h('div',{
+className: 'profile-hm-grid',
+onMouseleave:()=> hideActivityTooltip(),
+});
+gridEl.style.setProperty?.('--hm-weeks',String(weeks));
+const frag =
+typeof document.createDocumentFragment === 'function'
+? document.createDocumentFragment()
+: gridEl;
+for(let i = 0;i < daily.length;i++){
+const cell = daily[i];
+const dotEl = document.createElement('button');
+dotEl.type = 'button';
+dotEl.className = cell.isFuture ? 'profile-hm-dot is-future' : 'profile-hm-dot';
+dotEl.setAttribute('data-level',String(cell.level || 0));
+if(cell.isFuture){
+dotEl.disabled = true;
+dotEl.tabIndex = -1;
+dotEl.setAttribute('aria-hidden','true');
+} else{
+const dayLabel = formatProfileDayLabel(cell.month,cell.day,locale);
+const tokStr = formatProfileTokens(cell.tokens,locale);
+const valLine = t('profile.tokensUnit',{val: tokStr});
+dotEl.setAttribute('aria-label',`${dayLabel} ${valLine}`);
+const onEnter =()=>{
+positionTooltipForElement(dotEl,{
+dateText: dayLabel,
+valText: valLine,
+});
+};
+dotEl.addEventListener('mouseenter',onEnter);
+dotEl.addEventListener('focus',onEnter);
+dotEl.addEventListener('blur',hideActivityTooltip);
+}
+frag.appendChild(dotEl);
+}
+if(frag !== gridEl){
+gridEl.appendChild(frag);
+}
+const monthsEl = buildMonthAxisEl(heatmap?.monthLabels,weeks,locale);
+const matrixInner = h('div',{className: 'profile-hm-matrix-inner'},[gridEl,monthsEl]);
+const scrollWrap = h(
+'div',
+{
+className: 'profile-hm-scroll',
+onScroll:()=> hideActivityTooltip(),
+},
+[matrixInner]
+);
+replaceElementChildren(activityCanvasHostEl,[scrollWrap]);
+
+const sig = `${weeks}:${daily.length}`;
+if(lastAutoScrolledSig !== sig && typeof requestAnimationFrame === 'function'){
+lastAutoScrolledSig = sig;
+requestAnimationFrame(()=>{
+if(scrollWrap.scrollWidth > scrollWrap.clientWidth + 4){
+scrollWrap.scrollLeft = scrollWrap.scrollWidth;
+}
+});
+}
+}
+
+function renderWeeklyChart(heatmap,locale){
+const weeksList = Array.isArray(heatmap?.weekly)? heatmap.weekly :[];
+const weeks = Math.max(1,weeksList.length || 53);
+const maxVal = Math.max(1,Number(heatmap?.maxWeeklyTokens)|| 0);
+const barsEl = h('div',{
+className: 'profile-weekly-bars',
+onMouseleave:()=> hideActivityTooltip(),
+});
+barsEl.style.setProperty?.('--hm-weeks',String(weeks));
+const frag =
+typeof document.createDocumentFragment === 'function'
+? document.createDocumentFragment()
+: barsEl;
+for(let i = 0;i < weeksList.length;i++){
+const wk = weeksList[i];
+const ratio = wk.tokens > 0 ? Math.max(0.08,Math.pow(wk.tokens / maxVal,0.72)): 0;
+const barCol = document.createElement('button');
+barCol.type = 'button';
+barCol.className = 'profile-weekly-col';
+const fill = document.createElement('span');
+fill.className = 'profile-weekly-bar';
+fill.setAttribute('data-level',String(wk.level || 0));
+fill.style.height = wk.tokens > 0 ? `${Math.round(ratio * 100)}%` : '5px';
+barCol.appendChild(fill);
+const rangeLabel = formatProfileWeekRange(wk,locale);
+const valLine = t('profile.tokensUnit',{val: formatProfileTokens(wk.tokens,locale)});
+const subLine =
+wk.calls > 0
+? t('profile.tooltipActiveDays',{days: wk.activeDays,calls: wk.calls})
+: '';
+barCol.setAttribute('aria-label',`${rangeLabel} ${valLine}`);
+const onEnter =()=>{
+positionTooltipForElement(fill,{
+dateText: rangeLabel,
+valText: valLine,
+subText: subLine,
+});
+};
+barCol.addEventListener('mouseenter',onEnter);
+barCol.addEventListener('focus',onEnter);
+barCol.addEventListener('blur',hideActivityTooltip);
+frag.appendChild(barCol);
+}
+if(frag !== barsEl){
+barsEl.appendChild(frag);
+}
+const monthsEl = buildMonthAxisEl(heatmap?.monthLabels,weeks,locale);
+const inner = h('div',{className: 'profile-hm-matrix-inner'},[barsEl,monthsEl]);
+const scrollWrap = h(
+'div',
+{
+className: 'profile-hm-scroll',
+onScroll:()=> hideActivityTooltip(),
+},
+[inner]
+);
+replaceElementChildren(activityCanvasHostEl,[scrollWrap]);
+}
+
+function renderCumulativeChart(heatmap,locale){
+const points = Array.isArray(heatmap?.cumulative)? heatmap.cumulative :[];
+const weeks = Math.max(1,Number(heatmap?.weeks)|| 53);
+if(points.length === 0){
+replaceElementChildren(activityCanvasHostEl,[
+h('div',{className: 'profile-empty-note',text: t('profile.emptyActivity')}),
+]);
+return;
+}
+const vbW = 795;
+const vbH = 114;
+const padTop = 10;
+const padBot = 6;
+const plotH = vbH - padTop - padBot;
+const minVal = points[0].cumulativeTokens;
+const maxVal = Math.max(minVal + 1,points[points.length - 1].cumulativeTokens);
+const totalSpanSlots = Math.max(1,weeks * 7 - 1);
+const coords = points.map((pt,idx)=>{
+const x =(idx / totalSpanSlots)* vbW;
+const norm =(pt.cumulativeTokens - minVal)/(maxVal - minVal);
+const y = padTop + plotH *(1 - norm);
+return{x,y,pt};
+});
+const gradId = `profileCumGrad_${Math.random().toString(36).slice(2,8)}`;
+const svg = createSvgEl('svg',{
+class: 'profile-cum-svg',
+viewBox: `0 0 ${vbW} ${vbH}`,
+preserveAspectRatio: 'none',
+});
+const defs = createSvgEl('defs');
+const grad = createSvgEl('linearGradient',{
+id: gradId,
+x1: '0',
+y1: '0',
+x2: '0',
+y2: '1',
+});
+grad.appendChild(createSvgEl('stop',{offset: '0%','stop-color': '#1282ff','stop-opacity': '0.32'}));
+grad.appendChild(createSvgEl('stop',{offset: '100%','stop-color': '#1282ff','stop-opacity': '0.0'}));
+defs.appendChild(grad);
+svg.appendChild(defs);
+
+for(let g = 0;g < 3;g++){
+const gy = padTop +(plotH * g)/ 2;
+svg.appendChild(
+createSvgEl('line',{
+x1: 0,
+y1: gy.toFixed(1),
+x2: vbW,
+y2: gy.toFixed(1),
+class: 'profile-cum-gridline',
+})
+);
+}
+const lineParts = coords.map((c,idx)=> `${idx === 0 ? 'M' : 'L'}${c.x.toFixed(2)},${c.y.toFixed(2)}`);
+const lineD = lineParts.join(' ');
+const lastC = coords[coords.length - 1];
+const firstC = coords[0];
+const areaD = `${lineD} L${lastC.x.toFixed(2)},${vbH} L${firstC.x.toFixed(2)},${vbH} Z`;
+svg.appendChild(createSvgEl('path',{d: areaD,fill: `url(#${gradId})`}));
+svg.appendChild(createSvgEl('path',{d: lineD,class: 'profile-cum-line'}));
+const hoverLine = createSvgEl('line',{
+x1: 0,
+y1: padTop,
+x2: 0,
+y2: vbH,
+class: 'profile-cum-crosshair',
+style: 'display:none',
+});
+const hoverDot = createSvgEl('circle',{
+cx: 0,
+cy: 0,
+r: 4.5,
+class: 'profile-cum-dot',
+style: 'display:none',
+});
+svg.appendChild(hoverLine);
+svg.appendChild(hoverDot);
+const svgStage = h(
+'div',
+{
+className: 'profile-cum-stage',
+onMousemove:(e)=>{
+const rect = svgStage.getBoundingClientRect?.();
+const hostRect = activityBodyEl.getBoundingClientRect?.();
+if(!rect || !hostRect || rect.width <= 0)return;
+const relX = Math.max(0,Math.min(rect.width,e.clientX - rect.left));
+const targetVbX =(relX / rect.width)* vbW;
+let bestIdx = 0;
+let bestDist = Infinity;
+for(let i = 0;i < coords.length;i++){
+const d = Math.abs(coords[i].x - targetVbX);
+if(d < bestDist){
+bestDist = d;
+bestIdx = i;
+}
+}
+const hit = coords[bestIdx];
+hoverLine.setAttribute('x1',hit.x.toFixed(2));
+hoverLine.setAttribute('x2',hit.x.toFixed(2));
+hoverLine.style.display = '';
+hoverDot.setAttribute('cx',hit.x.toFixed(2));
+hoverDot.setAttribute('cy',hit.y.toFixed(2));
+hoverDot.style.display = '';
+const pxX = rect.left - hostRect.left +(hit.x / vbW)* rect.width;
+const pxY = rect.top - hostRect.top +(hit.y / vbH)* rect.height;
+showActivityTooltipAt(pxX,pxY,{
+dateText: formatProfileDayLabel(hit.pt.month,hit.pt.day,locale),
+valText: t('profile.tooltipCumulative',{
+val: formatProfileTokens(hit.pt.cumulativeTokens,locale),
+}),
+subText:
+hit.pt.dailyTokens > 0
+? `+${t('profile.tokensUnit',{val: formatProfileTokens(hit.pt.dailyTokens,locale)})}`
+: '',
+});
+},
+onMouseleave:()=>{
+hoverLine.style.display = 'none';
+hoverDot.style.display = 'none';
+hideActivityTooltip();
+},
+},
+[svg]
+);
+const monthsEl = buildMonthAxisEl(heatmap?.monthLabels,weeks,locale);
+const inner = h('div',{className: 'profile-hm-matrix-inner'},[svgStage,monthsEl]);
+replaceElementChildren(activityCanvasHostEl,[
+h('div',{className: 'profile-hm-scroll'},[inner]),
+]);
+}
+
+function buildShowcaseCardEl(item,{isAuto = false,locale}){
+const hasCover = Boolean(item.imageDataUrl);
+const accentClass = `accent-${item.accent || 'sunset'}`;
+const tokBadgeText =
+Number(item.workspaceTokens)> 0
+? t('profile.tokensUnit',{val: formatProfileTokens(item.workspaceTokens,locale)})
+: '';
+let artInner;
+if(hasCover){
+artInner = h('div',{className: 'profile-showcase-art has-image'},[
+h('img',{
+className: 'profile-showcase-img',
+src: item.imageDataUrl,
+alt: item.title || 'Showcase',
+}),
+h('div',{className: 'profile-showcase-overlay'},[
+h('div',{className: 'profile-showcase-overlay-title',text: item.title || ''}),
+...(item.subtitle
+?[h('div',{className: 'profile-showcase-overlay-sub',text: item.subtitle})]
+:[]),
+...(tokBadgeText
+?[h('div',{className: 'profile-showcase-token-pill',text: tokBadgeText})]
+:[]),
+]),
+]);
+} else{
+artInner = h('div',{className: `profile-showcase-art is-generated ${accentClass}`},[
+h('div',{className: 'profile-showcase-gen-glow','aria-hidden': 'true'}),
+h('div',{className: 'profile-showcase-gen-body'},[
+...(isAuto
+?[
+h('span',{
+className: 'profile-showcase-auto-tag',
+text: t('profile.autoProjectBadge'),
+}),
+]
+:[]),
+h('div',{className: 'profile-showcase-gen-title',text: item.title || ''}),
+...(item.subtitle
+?[h('div',{className: 'profile-showcase-gen-sub',text: item.subtitle})]
+:[]),
+...(tokBadgeText
+?[h('div',{className: 'profile-showcase-token-pill',text: tokBadgeText})]
+:[]),
+]),
+]);
+}
+const editChipBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-showcase-edit-chip',
+title: t('profile.showcaseEditItem'),
+'aria-label': t('profile.showcaseEditItem'),
+onClick:(e)=>{
+e.stopPropagation();
+if(isAuto){
+openEditor('__new__',{
+title: item.title,
+subtitle: item.subtitle || '',
+workspaceKey: item.workspaceKey || '',
+accent: item.accent || 'sunset',
+});
+} else{
+openEditor(item.id);
+}
+},
+},
+[createSvgIcon('edit',{size: 12})]
+);
+return h(
+'div',
+{
+className: isAuto ? 'profile-showcase-card is-auto' : 'profile-showcase-card',
+role: 'button',
+tabIndex: 0,
+onClick:()=>{
+if(item.linkUrl){
+try{
+window.open(item.linkUrl,'_blank','noopener,noreferrer');
+return;
+} catch{
+
+}
+}
+if(isAuto){
+openEditor('__new__',{
+title: item.title,
+subtitle: item.subtitle || '',
+workspaceKey: item.workspaceKey || '',
+accent: item.accent || 'sunset',
+});
+} else{
+openEditor(item.id);
+}
+},
+onKeydown:(e)=>{
+if(e.key === 'Enter' || e.key === ' '){
+e.preventDefault();
+e.currentTarget?.click?.();
+}
+},
+},
+[artInner,editChipBtn]
+);
+}
+function renderShowcase(data,locale){
+const customList = Array.isArray(data?.profile?.showcase)? data.profile.showcase :[];
+const workspaces = Array.isArray(data?.availableWorkspaces)? data.availableWorkspaces :[];
+const nodes =[];
+if(customList.length > 0){
+for(const item of customList){
+nodes.push(buildShowcaseCardEl(item,{isAuto: false,locale}));
+}
+} else if(workspaces.length > 0){
+const autoAccents =['sunset','ocean'];
+const topAuto = workspaces.slice(0,2);
+topAuto.forEach((ws,idx)=>{
+nodes.push(
+buildShowcaseCardEl(
+{
+id: `auto_${idx}`,
+title: ws.label,
+subtitle: ws.workspacePath,
+workspaceKey: ws.workspaceKey,
+workspaceTokens: ws.totalTokens,
+accent: autoAccents[idx % autoAccents.length],
+imageDataUrl: '',
+linkUrl: '',
+},
+{isAuto: true,locale}
+)
+);
+});
+} else{
+nodes.push(
+h(
+'button',
+{
+type: 'button',
+className: 'profile-showcase-empty-card',
+onClick:()=> openEditor('__new__'),
+},
+[
+createSvgIcon('image',{size: 22}),
+h('span',{className: 'profile-showcase-empty-title',text: t('profile.addShowcase')}),
+h('span',{className: 'profile-showcase-empty-sub',text: t('profile.showcaseEmptyHint')}),
+]
+)
+);
+}
+replaceElementChildren(showcaseGridEl,nodes);
+}
+
+let draftDisplayName = '';
+let draftHandle = '';
+let draftAvatarDataUrl = '';
+let draftShowcase =[];
+let cardDraft ={
+id: '',
+title: '',
+subtitle: '',
+imageDataUrl: '',
+linkUrl: '',
+workspaceKey: '',
+accent: 'sunset',
+};
+const modalTitleEl = h('h3',{className: 'profile-modal-title',text: t('profile.editModalTitle')});
+const modalCloseBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-modal-close',
+'aria-label': t('profile.cancelBtn'),
+onClick:()=> closeEditor(),
+},
+[createSvgIcon('close',{size: 14})]
+);
+const avatarPreviewImg = h('img',{className: 'profile-edit-avatar-img',alt: 'Preview',hidden: true});
+const avatarPreviewFallback = h('span',{className: 'profile-edit-avatar-fallback',text: 'A'});
+const avatarFileInput = h('input',{
+type: 'file',
+accept: 'image/png,image/jpeg,image/webp,image/gif',
+hidden: true,
+onChange: async(e)=>{
+const file = e.target?.files?.[0];
+if(!file)return;
+try{
+draftAvatarDataUrl = await compressImageFileToDataUrl(file,{
+maxWidth: 256,
+maxHeight: 256,
+squareCrop: true,
+quality: 0.88,
+});
+syncEditorAvatarPreview();
+} catch{
+showUiToast({message: t('profile.imageErrorToast'),tone: 'warn'});
+} finally{
+e.target.value = '';
+}
+},
+});
+const uploadAvatarBtnText = h('span',{text: t('profile.uploadAvatar')});
+const uploadAvatarBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-btn-secondary',
+onClick:()=> avatarFileInput.click(),
+},
+[createSvgIcon('upload',{size: 12}),uploadAvatarBtnText]
+);
+const clearAvatarBtn = h('button',{
+type: 'button',
+className: 'profile-btn-ghost',
+text: t('profile.clearAvatar'),
+onClick:()=>{
+draftAvatarDataUrl = '';
+syncEditorAvatarPreview();
+},
+});
+const nameFieldLbl = h('label',{className: 'profile-field-label',text: t('profile.fieldName')});
+const nameInput = h('input',{
+type: 'text',
+className: 'profile-input',
+maxLength: 64,
+placeholder: t('profile.fieldNamePlaceholder'),
+onInput:(e)=>{
+draftDisplayName = e.target.value;
+syncEditorAvatarPreview();
+},
+});
+const handleFieldLbl = h('label',{className: 'profile-field-label',text: t('profile.fieldHandle')});
+const handleInput = h('input',{
+type: 'text',
+className: 'profile-input',
+maxLength: 48,
+placeholder: t('profile.fieldHandlePlaceholder'),
+onInput:(e)=>{
+draftHandle = e.target.value;
+},
+});
+
+const showcaseManageTitleEl = h('div',{
+className: 'profile-editor-subhead',
+text: t('profile.showcaseManageTitle'),
+});
+const showcaseDraftListEl = h('div',{className: 'profile-draft-list'});
+const cardTitleLbl = h('label',{className: 'profile-field-label',text: t('profile.showcaseFieldTitle')});
+const cardTitleInput = h('input',{
+type: 'text',
+className: 'profile-input',
+maxLength: 80,
+placeholder: t('profile.showcaseFieldTitlePlaceholder'),
+onInput:(e)=>{
+cardDraft.title = e.target.value;
+},
+});
+const cardSubLbl = h('label',{className: 'profile-field-label',text: t('profile.showcaseFieldSubtitle')});
+const cardSubInput = h('input',{
+type: 'text',
+className: 'profile-input',
+maxLength: 160,
+placeholder: t('profile.showcaseFieldSubtitlePlaceholder'),
+onInput:(e)=>{
+cardDraft.subtitle = e.target.value;
+},
+});
+const cardLinkLbl = h('label',{className: 'profile-field-label',text: t('profile.showcaseFieldLink')});
+const cardLinkInput = h('input',{
+type: 'url',
+className: 'profile-input',
+maxLength: 512,
+placeholder: t('profile.showcaseFieldLinkPlaceholder'),
+onInput:(e)=>{
+cardDraft.linkUrl = e.target.value;
+},
+});
+const cardWsLbl = h('label',{
+className: 'profile-field-label',
+text: t('profile.showcaseFieldWorkspace'),
+});
+const cardWsSelect = h('select',{
+className: 'profile-select',
+onChange:(e)=>{
+cardDraft.workspaceKey = e.target.value;
+if(!cardDraft.title.trim()&& e.target.value){
+const ws =(profileStore.getState().data?.availableWorkspaces ||[]).find(
+(w)=> w.workspaceKey === e.target.value
+);
+if(ws?.label){
+cardDraft.title = ws.label;
+cardTitleInput.value = ws.label;
+}
+}
+},
+});
+const cardAccentLbl = h('label',{
+className: 'profile-field-label',
+text: t('profile.showcaseFieldAccent'),
+});
+const cardAccentSelect = h(
+'select',
+{
+className: 'profile-select',
+onChange:(e)=>{
+cardDraft.accent = e.target.value;
+syncCardCoverPreview();
+},
+},
+SHOWCASE_ACCENT_OPTIONS.map((opt)=>
+h('option',{value: opt.value,text: opt.label})
+)
+);
+const coverPreviewEl = h('div',{className: 'profile-cover-mini-preview accent-sunset'});
+const coverFileInput = h('input',{
+type: 'file',
+accept: 'image/png,image/jpeg,image/webp,image/gif',
+hidden: true,
+onChange: async(e)=>{
+const file = e.target?.files?.[0];
+if(!file)return;
+try{
+cardDraft.imageDataUrl = await compressImageFileToDataUrl(file,{
+maxWidth: 960,
+maxHeight: 600,
+squareCrop: false,
+quality: 0.85,
+});
+syncCardCoverPreview();
+} catch{
+showUiToast({message: t('profile.imageErrorToast'),tone: 'warn'});
+} finally{
+e.target.value = '';
+}
+},
+});
+const uploadCoverBtnText = h('span',{text: t('profile.uploadCover')});
+const uploadCoverBtn = h(
+'button',
+{
+type: 'button',
+className: 'profile-btn-secondary',
+onClick:()=> coverFileInput.click(),
+},
+[createSvgIcon('image',{size: 12}),uploadCoverBtnText]
+);
+const clearCoverBtn = h('button',{
+type: 'button',
+className: 'profile-btn-ghost',
+text: t('profile.clearCover'),
+onClick:()=>{
+cardDraft.imageDataUrl = '';
+syncCardCoverPreview();
+},
+});
+const commitCardBtn = h('button',{
+type: 'button',
+className: 'profile-btn-secondary',
+text: t('profile.showcaseAddBtn'),
+onClick:()=> commitCardDraft(),
+});
+const cancelCardEditBtn = h('button',{
+type: 'button',
+className: 'profile-btn-ghost',
+hidden: true,
+text: t('profile.showcaseCancelEdit'),
+onClick:()=> resetCardDraft(),
+});
+const saveModalBtn = h('button',{
+type: 'button',
+className: 'profile-btn-primary',
+text: t('profile.saveBtn'),
+onClick: async()=>{
+
+if(cardDraft.title.trim()|| cardDraft.imageDataUrl){
+commitCardDraft();
+}
+patchAttr(saveModalBtn,'disabled',true);
+const res = await saveProfile({
+displayName: draftDisplayName.trim(),
+handle: draftHandle.trim().replace(/^@+/,''),
+avatarDataUrl: draftAvatarDataUrl,
+showcase: draftShowcase,
+});
+patchAttr(saveModalBtn,'disabled',false);
+if(res.ok){
+closeEditor();
+showUiToast({message: t('profile.savedToast'),tone: 'ok'});
+} else{
+showUiToast({
+message: t('profile.saveFailedToast',{error: res.error || 'Error'}),
+tone: 'warn',
+});
+}
+},
+});
+const cancelModalBtn = h('button',{
+type: 'button',
+className: 'profile-btn-ghost',
+text: t('profile.cancelBtn'),
+onClick:()=> closeEditor(),
+});
+const editorBackdropEl = h(
+'div',
+{
+className: 'profile-modal-backdrop',
+hidden: true,
+onClick:(e)=>{
+if(e.target === editorBackdropEl)closeEditor();
+},
+},
+[
+h('div',{className: 'profile-modal-dialog',role: 'dialog','aria-modal': 'true'},[
+h('div',{className: 'profile-modal-header'},[modalTitleEl,modalCloseBtn]),
+h('div',{className: 'profile-modal-body'},[
+h('div',{className: 'profile-edit-avatar-row'},[
+h('div',{className: 'profile-edit-avatar-box'},[
+avatarPreviewImg,
+avatarPreviewFallback,
+]),
+h('div',{className: 'profile-edit-avatar-actions'},[
+uploadAvatarBtn,
+clearAvatarBtn,
+avatarFileInput,
+]),
+]),
+h('div',{className: 'profile-field-grid-2'},[
+h('div',{className: 'profile-field'},[nameFieldLbl,nameInput]),
+h('div',{className: 'profile-field'},[handleFieldLbl,handleInput]),
+]),
+h('div',{className: 'profile-editor-divider'}),
+showcaseManageTitleEl,
+showcaseDraftListEl,
+h('div',{className: 'profile-card-form'},[
+h('div',{className: 'profile-field-grid-2'},[
+h('div',{className: 'profile-field'},[cardTitleLbl,cardTitleInput]),
+h('div',{className: 'profile-field'},[cardSubLbl,cardSubInput]),
+]),
+h('div',{className: 'profile-field-grid-2'},[
+h('div',{className: 'profile-field'},[cardWsLbl,cardWsSelect]),
+h('div',{className: 'profile-field'},[cardAccentLbl,cardAccentSelect]),
+]),
+h('div',{className: 'profile-field'},[cardLinkLbl,cardLinkInput]),
+h('div',{className: 'profile-cover-row'},[
+coverPreviewEl,
+h('div',{className: 'profile-cover-btns'},[
+uploadCoverBtn,
+clearCoverBtn,
+coverFileInput,
+]),
+]),
+h('div',{className: 'profile-card-form-actions'},[
+commitCardBtn,
+cancelCardEditBtn,
+]),
+]),
+]),
+h('div',{className: 'profile-modal-footer'},[cancelModalBtn,saveModalBtn]),
+]),
+]
+);
+function syncEditorAvatarPreview(){
+const hasImg = Boolean(draftAvatarDataUrl);
+patchAttr(avatarPreviewImg,'hidden',!hasImg);
+patchAttr(avatarPreviewFallback,'hidden',hasImg);
+if(hasImg){
+avatarPreviewImg.src = draftAvatarDataUrl;
+} else{
+const fallbackName =
+draftDisplayName || profileStore.getState().data?.defaults?.displayName || 'A';
+patchText(avatarPreviewFallback,resolveInitialChar(fallbackName));
+}
+}
+function syncCardCoverPreview(){
+coverPreviewEl.className = `profile-cover-mini-preview accent-${cardDraft.accent || 'sunset'}`;
+if(cardDraft.imageDataUrl){
+replaceElementChildren(coverPreviewEl,[
+h('img',{
+src: cardDraft.imageDataUrl,
+alt: 'Cover',
+className: 'profile-cover-mini-img',
+}),
+]);
+} else{
+replaceElementChildren(coverPreviewEl,[]);
+}
+}
+function populateWorkspaceSelect(){
+const workspaces = profileStore.getState().data?.availableWorkspaces ||[];
+const locale = getEffectiveLocale();
+const opts =[
+h('option',{value: '',text: t('profile.showcaseNoWorkspace')}),
+...workspaces.map((w)=>
+h('option',{
+value: w.workspaceKey,
+text: `${w.label} (${formatProfileTokens(w.totalTokens,locale)})`,
+})
+),
+];
+replaceElementChildren(cardWsSelect,opts);
+cardWsSelect.value = cardDraft.workspaceKey || '';
+}
+function syncCardDraftInputs(){
+cardTitleInput.value = cardDraft.title || '';
+cardSubInput.value = cardDraft.subtitle || '';
+cardLinkInput.value = cardDraft.linkUrl || '';
+cardWsSelect.value = cardDraft.workspaceKey || '';
+cardAccentSelect.value = cardDraft.accent || 'sunset';
+const isEditingExisting = Boolean(cardDraft.id);
+patchText(
+commitCardBtn,
+isEditingExisting ? t('profile.showcaseUpdateBtn'): t('profile.showcaseAddBtn')
+);
+patchAttr(cancelCardEditBtn,'hidden',!isEditingExisting);
+syncCardCoverPreview();
+}
+function resetCardDraft(prefill = null){
+cardDraft ={
+id: '',
+title: String(prefill?.title || ''),
+subtitle: String(prefill?.subtitle || ''),
+imageDataUrl: String(prefill?.imageDataUrl || ''),
+linkUrl: String(prefill?.linkUrl || ''),
+workspaceKey: String(prefill?.workspaceKey || ''),
+accent: String(prefill?.accent || 'sunset'),
+};
+syncCardDraftInputs();
+}
+function commitCardDraft(){
+const title = String(cardDraft.title || '').trim();
+if(!title && !cardDraft.imageDataUrl && !cardDraft.workspaceKey)return;
+const item ={
+id: cardDraft.id || `sc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`,
+title: title || 'Untitled Project',
+subtitle: String(cardDraft.subtitle || '').trim(),
+imageDataUrl: cardDraft.imageDataUrl || '',
+linkUrl: String(cardDraft.linkUrl || '').trim(),
+workspaceKey: cardDraft.workspaceKey || '',
+accent: cardDraft.accent || 'sunset',
+};
+const existingIdx = draftShowcase.findIndex((x)=> x.id === item.id);
+if(existingIdx >= 0){
+draftShowcase[existingIdx]= item;
+} else{
+draftShowcase.push(item);
+}
+renderDraftShowcaseList();
+resetCardDraft();
+}
+function renderDraftShowcaseList(){
+if(draftShowcase.length === 0){
+replaceElementChildren(showcaseDraftListEl,[]);
+patchAttr(showcaseDraftListEl,'hidden',true);
+return;
+}
+patchAttr(showcaseDraftListEl,'hidden',false);
+const rows = draftShowcase.map((item,idx)=>{
+const thumb = item.imageDataUrl
+? h('img',{src: item.imageDataUrl,className: 'profile-draft-thumb',alt: ''})
+: h('span',{className: `profile-draft-thumb is-grad accent-${item.accent || 'sunset'}`});
+return h('div',{className: 'profile-draft-row'},[
+thumb,
+h('div',{className: 'profile-draft-meta'},[
+h('div',{className: 'profile-draft-title',text: item.title}),
+...(item.subtitle
+?[h('div',{className: 'profile-draft-sub',text: item.subtitle})]
+:[]),
+]),
+h('div',{className: 'profile-draft-actions'},[
+h('button',{
+type: 'button',
+className: 'profile-btn-ghost is-xs',
+text: t('profile.showcaseEditItem'),
+onClick:()=>{
+cardDraft ={...item};
+syncCardDraftInputs();
+},
+}),
+h('button',{
+type: 'button',
+className: 'profile-btn-ghost is-xs is-danger',
+text: t('profile.showcaseRemoveItem'),
+onClick:()=>{
+draftShowcase.splice(idx,1);
+if(cardDraft.id === item.id)resetCardDraft();
+renderDraftShowcaseList();
+},
+}),
+]),
+]);
+});
+replaceElementChildren(showcaseDraftListEl,rows);
+}
+function openEditor(targetCardId = '',prefill = null){
+const data = profileStore.getState().data;
+const prof = data?.profile ||{};
+draftDisplayName = prof.displayName || '';
+draftHandle = prof.handle || '';
+draftAvatarDataUrl = prof.avatarDataUrl || '';
+draftShowcase = Array.isArray(prof.showcase)
+? prof.showcase.map((x)=>({
+id: x.id,
+title: x.title || '',
+subtitle: x.subtitle || '',
+imageDataUrl: x.imageDataUrl || '',
+linkUrl: x.linkUrl || '',
+workspaceKey: x.workspaceKey || '',
+accent: x.accent || 'sunset',
+}))
+:[];
+nameInput.value = draftDisplayName;
+nameInput.placeholder = data?.defaults?.displayName || t('profile.fieldNamePlaceholder');
+handleInput.value = draftHandle;
+handleInput.placeholder = data?.defaults?.handle || t('profile.fieldHandlePlaceholder');
+syncEditorAvatarPreview();
+populateWorkspaceSelect();
+renderDraftShowcaseList();
+if(targetCardId && targetCardId !== '__new__'){
+const hit = draftShowcase.find((x)=> x.id === targetCardId);
+if(hit){
+cardDraft ={...hit};
+syncCardDraftInputs();
+} else{
+resetCardDraft(prefill);
+}
+} else{
+resetCardDraft(prefill);
+}
+profileStore.setState({editorOpen: true});
+patchAttr(editorBackdropEl,'hidden',false);
+}
+function closeEditor(){
+profileStore.setState({editorOpen: false});
+patchAttr(editorBackdropEl,'hidden',true);
+}
+
+function renderAll(){
+const st = profileStore.getState();
+const locale = getEffectiveLocale();
+const data = st.data;
+const isFull = Boolean(st.fullscreen);
+const isStandalone = isStandaloneWebRuntime();
+patchClasses(paneEl,{'is-fullscreen': isFull});
+
+patchSvgIcon(modeSwitchIcon,isFull ? 'minimize' : 'maximize');
+patchText(
+modeSwitchText,
+isFull ? t('profile.exitFullscreenBtn'): t('profile.fullscreenBtn')
+);
+patchAttr(openWebBtn,'hidden',isStandalone);
+patchText(openWebText,t('profile.openWebBtn'));
+patchText(editProfileBtnText,t('profile.editBtn'));
+patchAttr(refreshBtn,'aria-label',t('profile.refreshBtn'));
+patchAttr(refreshBtn,'title',t('profile.refreshBtn'));
+patchClasses(refreshBtn,{'is-spinning': Boolean(st.loading)});
+patchText(showcaseHeadingEl,t('profile.showcaseTitle'));
+patchText(addShowcaseInlineText,t('profile.addShowcase'));
+patchText(activityHeadingEl,t('profile.activityTitle'));
+patchText(loadingNoticeEl,t('profile.loading'));
+patchAttr(loadingNoticeEl,'hidden',!(st.loading && !data));
+for(const sc of allStatCells){
+patchText(sc.labelEl,t(sc.labelKey));
+}
+
+patchText(modalTitleEl,t('profile.editModalTitle'));
+patchText(uploadAvatarBtnText,t('profile.uploadAvatar'));
+patchText(clearAvatarBtn,t('profile.clearAvatar'));
+patchText(nameFieldLbl,t('profile.fieldName'));
+patchText(handleFieldLbl,t('profile.fieldHandle'));
+patchText(showcaseManageTitleEl,t('profile.showcaseManageTitle'));
+patchText(cardTitleLbl,t('profile.showcaseFieldTitle'));
+patchText(cardSubLbl,t('profile.showcaseFieldSubtitle'));
+patchText(cardLinkLbl,t('profile.showcaseFieldLink'));
+patchText(cardWsLbl,t('profile.showcaseFieldWorkspace'));
+patchText(cardAccentLbl,t('profile.showcaseFieldAccent'));
+patchText(uploadCoverBtnText,t('profile.uploadCover'));
+patchText(clearCoverBtn,t('profile.clearCover'));
+patchText(saveModalBtn,t('profile.saveBtn'));
+patchText(cancelModalBtn,t('profile.cancelBtn'));
+
+for(const tab of ACTIVITY_TABS){
+const entry = activityTabButtons[tab.key];
+const isActive = st.activityMode === tab.key;
+patchText(entry.btn,t(tab.labelKey));
+patchClasses(entry.btn,{'is-active': isActive});
+patchAttr(entry.btn,'aria-selected',isActive ? 'true' : 'false');
+}
+if(!data){
+return;
+}
+const prof = data.profile ||{};
+const stats = data.stats ||{};
+const effectiveName = prof.effectiveDisplayName || data.defaults?.displayName || 'Antigravity';
+const effectiveHandle = prof.effectiveHandle || data.defaults?.handle || 'antigravity';
+
+const hasAvatar = Boolean(prof.avatarDataUrl);
+patchAttr(avatarImgEl,'hidden',!hasAvatar);
+patchAttr(avatarFallbackEl,'hidden',hasAvatar);
+if(hasAvatar){
+if(avatarImgEl.getAttribute('src')!== prof.avatarDataUrl){
+avatarImgEl.setAttribute('src',prof.avatarDataUrl);
+}
+} else{
+patchText(avatarFallbackEl,resolveInitialChar(effectiveName));
+}
+patchText(displayNameEl,effectiveName);
+patchText(handleEl,`@${effectiveHandle}`);
+
+patchText(statLifetime.valueEl,formatProfileTokens(stats.lifetimeTokens,locale));
+patchAttr(
+statLifetime.cellEl,
+'title',
+t('profile.tooltipLifetimeMeta',{
+exact: formatExactNumber(stats.lifetimeTokens),
+calls: formatExactNumber(stats.totalCalls),
+cache: stats.cacheHitPct ?? 0,
+})
+);
+const peakTok = stats.peakDay?.tokens || 0;
+patchText(statPeak.valueEl,formatProfileTokens(peakTok,locale));
+if(peakTok > 0 && stats.peakDay?.month){
+patchAttr(
+statPeak.cellEl,
+'title',
+t('profile.tooltipPeakMeta',{
+date: formatProfileDayLabel(stats.peakDay.month,stats.peakDay.day,locale),
+exact: formatExactNumber(peakTok),
+})
+);
+} else{
+patchAttr(statPeak.cellEl,'title','');
+}
+patchText(statLongestTask.valueEl,formatProfileDuration(stats.longestTask?.durationMs || 0));
+if(stats.longestTask?.title){
+patchAttr(
+statLongestTask.cellEl,
+'title',
+t('profile.tooltipLongestTaskMeta',{
+title: stats.longestTask.title,
+steps: stats.longestTask.steps || 0,
+})
+);
+} else{
+patchAttr(statLongestTask.cellEl,'title','');
+}
+patchText(
+statLongestStreak.valueEl,
+t('profile.daysValue',{n: Number(stats.longestStreakDays || 0)})
+);
+patchText(
+statCurrentStreak.valueEl,
+t('profile.daysValue',{n: Number(stats.currentStreakDays || 0)})
+);
+
+renderShowcase(data,locale);
+
+const heatmap = data.heatmap || null;
+if(st.activityMode === 'weekly'){
+renderWeeklyChart(heatmap,locale);
+} else if(st.activityMode === 'cumulative'){
+renderCumulativeChart(heatmap,locale);
+} else{
+renderDailyHeatmap(heatmap,locale);
+}
+viewScrollbar.refresh();
+}
+const paneEl = h(
+'section',
+{
+className: 'view-pane profile-view',
+hidden: uiStore.getState().activeView !== 'profile',
+},
+[viewScrollbar.el,editorBackdropEl]
+);
+const onGlobalKeydown =(e)=>{
+if(e?.key === 'Escape' && profileStore.getState().editorOpen){
+e.preventDefault();
+closeEditor();
+}
+};
+if(typeof document !== 'undefined' && typeof document.addEventListener === 'function'){
+document.addEventListener('keydown',onGlobalKeydown);
+}
+const unsubProfile = profileStore.subscribe(
+(st)=>({
+data: st.data,
+loading: st.loading,
+activityMode: st.activityMode,
+fullscreen: st.fullscreen,
+}),
+()=> renderAll()
+);
+const unsubUiView = uiStore.subscribe(
+(st)=> st.activeView,
+(activeView)=>{
+if(activeView === 'profile'){
+if(!hasInitialFetched){
+hasInitialFetched = true;
+void fetchProfile({force: false});
+} else{
+void fetchProfile({force: false});
+}
+viewScrollbar.refresh();
+}
+}
+);
+
+let lastSyncedUsageRev = 0;
+const unsubTelRev = telemetryStore.subscribe(
+(st)=> st.telemetry?.usageRevision || 0,
+(rev)=>{
+if(rev > 0 && rev !== lastSyncedUsageRev){
+lastSyncedUsageRev = rev;
+if(uiStore.getState().activeView === 'profile'){
+void fetchProfile({force: false});
+}
+}
+}
+);
+const unsubI18n = i18nStore.subscribe(
+(st)=> st.locale,
+()=> renderAll()
+);
+if(uiStore.getState().activeView === 'profile' && !hasInitialFetched){
+hasInitialFetched = true;
+void fetchProfile({force: false});
+}
+renderAll();
+onCleanup(()=>{
+if(typeof document !== 'undefined' && typeof document.removeEventListener === 'function'){
+document.removeEventListener('keydown',onGlobalKeydown);
+}
+unsubProfile();
+unsubUiView();
+unsubTelRev();
+unsubI18n();
+viewScrollbar.destroy();
+});
+return{
+el: paneEl,
+refs:{
+viewScrollbar,
+openEditor,
+closeEditor,
+statsPillEl,
+showcaseGridEl,
+activitySectionEl,
+},
+};
+},
+});
+return { ProfileView };
+})();
+
 // --- src/App.js ---
 const { App } = (() => {
 const APP_VIEW_SHORTCUT_MAP = Object.freeze({
 1: 'overview',
 2: 'consumption',
 3: 'steps',
-4: 'settings',
+4: 'profile',
+5: 'settings',
 });
 function isEditableKeyTarget(e){
 const path = typeof e?.composedPath === 'function' ? e.composedPath(): null;
@@ -57005,6 +59282,7 @@ uiStore.setState({activeView: nextView});
 const overviewView = LiveOverviewView();
 const consumptionView = ConsumptionView();
 const stepsView = StepsDetailView({onLayoutChange});
+const profileView = ProfileView();
 const settingsView = SettingsView();
 const globalBridgeNotice = BridgeStatusNotice({
 dismissible: true,
@@ -57041,12 +59319,14 @@ const viewMap ={
 overview: overviewView.el,
 consumption: consumptionView.el,
 steps: stepsView.el,
+profile: profileView.el,
 settings: settingsView.el,
 };
 const stageEl = h('div',{className: 'viewport-stage'},[
 overviewView.el,
 consumptionView.el,
 stepsView.el,
+profileView.el,
 settingsView.el,
 ]);
 const toastMsgEl = h('span',{className: 'app-toast-msg'});
@@ -57221,9 +59501,19 @@ consumptionView.refs?.viewScrollbar?.refresh();
 stepsView.refs?.refreshStepTableViewport?.();
 stepsView.refs?.stepsScroll?.refresh();
 stepsView.refs?.modelsScroll?.refresh();
+} else if(activeView === 'profile'){
+profileView.refs?.viewScrollbar?.refresh();
 } else if(activeView === 'settings'){
 settingsView.refs?.viewScrollbar?.refresh();
 }
+if(activeView !== 'profile' && profileStore.getState().fullscreen){
+setProfileFullscreen(false,{syncUrl: true});
+}
+patchClasses(shellEl,{
+'is-profile-fullscreen': Boolean(
+activeView === 'profile' && profileStore.getState().fullscreen
+),
+});
 syncStepsBadge();
 syncGlobalBridgeBanner();
 }
@@ -57274,6 +59564,14 @@ const unsubToast = uiStore.subscribe(
 (toast)=> syncToastState(toast)
 );
 syncToastState(uiStore.getState().toast);
+const unsubProfileFull = profileStore.subscribe(
+(st)=> st.fullscreen,
+(isFull)=>{
+patchClasses(shellEl,{
+'is-profile-fullscreen': Boolean(isFull && uiStore.getState().activeView === 'profile'),
+});
+}
+);
 const unsubI18n = i18nStore.subscribe(
 (st)=> st.locale,
 ()=>{
@@ -57290,6 +59588,7 @@ unsubUi();
 unsubStepCount();
 unsubScopeBadge();
 unsubToast();
+unsubProfileFull();
 unsubI18n();
 globalBridgeNotice.destroy();
 sessionHeader.destroy();
@@ -57297,6 +59596,7 @@ topPillNav.destroy();
 overviewView.destroy();
 consumptionView.destroy();
 stepsView.destroy();
+profileView.destroy();
 settingsView.destroy();
 });
 return{
@@ -57310,6 +59610,7 @@ toastActionBtn,
 overviewView,
 consumptionView,
 stepsView,
+profileView,
 settingsView,
 },
 };
@@ -60576,13 +62877,23 @@ if(isWindowOverlayMode()){
 mountWindowOverlay();
 return;
 }
-if(
-typeof window !== 'undefined' &&
-!window.sidecar?.fetch &&
-typeof document !== 'undefined' &&
-document.documentElement
-){
+if(typeof window !== 'undefined' && typeof document !== 'undefined' && document.documentElement){
+if(!window.sidecar?.fetch){
 document.documentElement.setAttribute('data-standalone','true');
+}
+const pathname = String(window.location?.pathname || '/').replace(/\/+$/,'')|| '/';
+const params = new URLSearchParams(String(window.location?.search || ''));
+const viewParam = String(params.get('view')|| '').trim().toLowerCase();
+const wantFullscreen =
+pathname === '/profile' ||
+params.get('fullscreen')=== '1' ||
+params.get('mode')=== 'showcase';
+if(pathname === '/profile' || viewParam === 'profile'){
+uiStore.setState({activeView: 'profile'});
+if(wantFullscreen){
+setProfileFullscreen(true,{syncUrl: false});
+}
+}
 }
 bootstrapApp();
 }

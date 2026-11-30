@@ -87,6 +87,7 @@ export async function runStandaloneCli(argv = process.argv.slice(2)) {
       ? 'token required (--token)'
       : 'loopback-only (use ssh -L for remote access)';
     console.log(`[usage-monitor] Standalone Web UI listening at ${status.url}`);
+    console.log(`[usage-monitor] Full-Screen Profile Showcase at ${status.url}/profile`);
     console.log(`[usage-monitor] Security mode: ${authDesc}`);
     console.log(`[usage-monitor] Language Server: ${lsDesc}`);
     console.log(`[usage-monitor] Data directory: ${DATA_DIR}`);

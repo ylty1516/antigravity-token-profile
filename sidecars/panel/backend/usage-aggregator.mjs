@@ -538,7 +538,7 @@ function getStepsTimeBounds(steps) {
   return bounds;
 }
 
-function collectUsageEntriesToAggregate(familySet, endpoint = null) {
+export function collectUsageEntriesToAggregate(familySet, endpoint = null) {
   const isRemote = Boolean(endpoint && endpoint.isRemote);
   const cacheStore = getEndpointCacheStore(endpoint);
 

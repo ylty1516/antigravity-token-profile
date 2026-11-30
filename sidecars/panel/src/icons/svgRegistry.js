@@ -164,4 +164,27 @@ export const SVG_ICON_DEFS = Object.freeze({
     { tag: 'path', attrs: { d: 'M3 4v8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8V4' } },
     { tag: 'path', attrs: { d: 'M3 8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8' } },
   ],
+  user: [
+    { tag: 'circle', attrs: { cx: '8', cy: '5.3', r: '2.7' } },
+    { tag: 'path', attrs: { d: 'M3.2 13.6c.6-2.4 2.5-3.8 4.8-3.8s4.2 1.4 4.8 3.8' } },
+  ],
+  edit: [
+    { tag: 'path', attrs: { d: 'M11.2 2.4l2.4 2.4-7.4 7.4-3.1.7.7-3.1 7.4-7.4z' } },
+  ],
+  'external-link': [
+    { tag: 'path', attrs: { d: 'M9.5 2.5h4v4' } },
+    { tag: 'path', attrs: { d: 'M7 9l6.5-6.5' } },
+    { tag: 'path', attrs: { d: 'M12.5 9.2v3.2a1.1 1.1 0 0 1-1.1 1.1H3.6a1.1 1.1 0 0 1-1.1-1.1V4.6a1.1 1.1 0 0 1 1.1-1.1h3.2' } },
+  ],
+  maximize: [
+    { tag: 'path', attrs: { d: 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10' } },
+  ],
+  minimize: [
+    { tag: 'path', attrs: { d: 'M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5' } },
+  ],
+  image: [
+    { tag: 'rect', attrs: { x: '2.2', y: '3', width: '11.6', height: '10', rx: '1.6' } },
+    { tag: 'circle', attrs: { cx: '5.6', cy: '6.2', r: '1.1' } },
+    { tag: 'path', attrs: { d: 'M2.8 11.6l3-3 2.3 2.1 2-2.2 3.1 3.1' } },
+  ],
 });

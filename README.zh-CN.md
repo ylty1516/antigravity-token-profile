@@ -2,14 +2,14 @@
 
 <img src="assets/logo.svg" alt="Antigravity Usage & Speed Monitor Logo" width="84" />
 
-# Antigravity Usage & Speed Monitor
+# Antigravity Token Profile & Usage Monitor
 
-Google Antigravity 2.0、Antigravity IDE、VS Code（官方扩展）与 Antigravity CLI 的本地用量、速率、上下文与配额监控插件，无外部 npm 依赖。
+暗黑极简风 Antigravity 个人 Token 战绩主页（头像、生涯 5 指标胶囊、Showcase 作品集卡片、53 周电光蓝热力图）+ Google Antigravity 2.0 / IDE / VS Code 扩展 / CLI 全端实时用量、速率、上下文与配额监控插件，零外部 npm 依赖。
 
-[![Release](https://img.shields.io/github/v/release/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=2A5E76&label=release)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/yuhuan-dev/antigravity-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases)
-[![Stars](https://img.shields.io/github/stars/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=f59e0b)](https://github.com/yuhuan-dev/antigravity-usage-monitor/stargazers)
-[![License](https://img.shields.io/github/license/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=3b82f6)](LICENSE)
+> 基于上游开源项目 [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) 二次开发，遵循 [GNU General Public License v3.0](LICENSE) 开源协议。
+
+[![Stars](https://img.shields.io/github/stars/ylty1516/antigravity-token-profile?style=flat-square&color=f59e0b)](https://github.com/ylty1516/antigravity-token-profile/stargazers)
+[![License](https://img.shields.io/github/license/ylty1516/antigravity-token-profile?style=flat-square&color=3b82f6)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20npm%20%E4%BE%9D%E8%B5%96-10b981?style=flat-square)](#本地开发)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-6366f1?style=flat-square)](#客户端支持)
 
@@ -21,16 +21,17 @@ Google Antigravity 2.0、Antigravity IDE、VS Code（官方扩展）与 Antigrav
 
 <img src="assets/preview.png" alt="Antigravity Usage Monitor 界面预览" width="100%" />
 
-<br />
-
-[下载最新版本 (Releases)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest) · [下载压缩包 (`usage-monitor.zip`)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip)
-
 </div>
 
 ---
 
 ## 功能
 
+- **暗黑极简个人主页与 Showcase（`/profile` 全屏大屏 + 插件标签页）**：
+  - **个人头部与生涯 5 指标胶囊条**：居中圆形头像（支持本地上传并自动居中裁剪压缩）、昵称、`@handle`，横向汇总 **Lifetime tokens**（历史总消耗）、**Peak tokens**（单日峰值）、**Longest task**（最长连续任务时长）、**Longest streak**（最长连续活跃天数）与 **Current streak**（当前连续天数）。
+  - **Showcase 作品集卡片**：支持自定义上传封面图、6 种内置暗黑渐变艺术封面、外链跳转，并可关联本地 Antigravity 工作区自动显示项目 Token 消耗（未自定义时自动展示消耗最高的本地项目）。
+  - **53 周电光蓝 Token Activity 热力图**：支持 **`Daily`**（53×7 发光蓝点矩阵）、**`Weekly`**（53 周蓝柱统计）与 **`Cumulative`**（累计增长曲线）三视图切换，带对齐月份刻度与悬停圆角深色明细气泡。
+  - **双形态一点即开**：支持作为 Antigravity 原生插件安装（顶部标题栏小胶囊 5 标签浮层 + 右侧栏 `Token Profile` / `Usage Monitor` 双视图），也支持浏览器打开独立全屏大屏（`http://127.0.0.1:8787/profile`）。
 - **实时指标与版面编排**：统计单步输出速度（`tok/s`）、首字延迟（`TTFT`）、会话平均速度、单步/累计费用、缓存命中率、最紧缺配额与已用 Token；可在设置中从 9 项指标中自由勾选并拖拽排序（默认展示 4 项），并调整实时监控各模块顺序。
 - **10 类上下文窗口构成**：展示最近一次请求的上下文占比，按占用列出模型回复、工具结果、用户消息、子代理通知、压缩摘要、系统提示词、系统工具、MCP 工具、Skill 与用户规则，支持在主代理与任意子代理之间切换查看。
 - **配额池监控、预占估算及速率参考**：追踪 `Gemini`、`Gemini 4 Argon`、`Gemini 4 Carbon` 及 `Claude & GPT` 配额池的 5 小时及每周用量、重置倒计时、周期累计消耗及 Ultra `5x / 20x` 倍率标识；内置租约预占斜纹指示段及按账号隔离的模型消耗速率/等效满池费用悬浮卡（`?`），上游暂未返回新数据时保留缓存状态及提示。
@@ -122,38 +123,25 @@ Google Antigravity 2.0、Antigravity IDE、VS Code（官方扩展）与 Antigrav
 
 插件目录名需保持为 `usage-monitor`，**无需运行 `npm install`**。
 
-### 方式一：下载 Release 压缩包
-
-下载 [`usage-monitor.zip`](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip)，解压到 `~/.gemini/config/plugins/` 下并保持文件夹名为 `usage-monitor`。
-
-<details>
-<summary>Windows PowerShell 下载及解压命令</summary>
-
-```powershell
-$pluginsDir = "$env:USERPROFILE\.gemini\config\plugins"
-New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
-Invoke-WebRequest -Uri "https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip" -OutFile "$env:TEMP\usage-monitor.zip"
-Expand-Archive -Path "$env:TEMP\usage-monitor.zip" -DestinationPath $pluginsDir -Force
-```
-
-</details>
-
-### 方式二：Git 克隆
+### 方式一：Git 克隆（推荐）
 
 ```powershell
 # Windows PowerShell
-git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antigravity-usage-monitor.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
+git clone --filter=blob:none --single-branch https://github.com/ylty1516/antigravity-token-profile.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
 ```
 
 ```bash
 # macOS / Linux
-git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antigravity-usage-monitor.git ~/.gemini/config/plugins/usage-monitor
+git clone --filter=blob:none --single-branch https://github.com/ylty1516/antigravity-token-profile.git ~/.gemini/config/plugins/usage-monitor
 ```
 
-也可以直接在 Antigravity 对话中执行：
+### 方式二：从源码打包纯净运行包
 
-```text
-把 https://github.com/yuhuan-dev/antigravity-usage-monitor 用 --filter=blob:none --single-branch 克隆到 ~/.gemini/config/plugins/usage-monitor 并启用插件
+```bash
+cd sidecars/panel
+npm run build
+npm run pack:release
+# 将生成的 usage-monitor.zip 解压至 ~/.gemini/config/plugins/
 ```
 
 ---
@@ -162,7 +150,7 @@ git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antig
 
 1. 打开左侧边栏 **Customizations → Installed**，找到 `usage-monitor` 并开启。
 2. **Antigravity 2.0 桌面端**：
-   - 主窗口右上角挂载悬浮胶囊（**悬停**查看速览，**左键**打开四标签面板，**右键**强制刷新），同时可在右侧辅助栏打开「用量监控」。
+   - 主窗口右上角挂载悬浮胶囊（**悬停**查看速览，**左键**打开五标签面板，含「个人主页」快捷键 `4`，**右键**强制刷新），同时在右侧辅助栏 `+` 菜单提供 **Usage Monitor**（`/`）与 **Token Profile**（`/profile`）双快捷视图。
 3. **Antigravity IDE**：
    - 首次启用后**重启一次 Antigravity IDE**，保持挂载方式为「双栖挂载」，点击顶栏胶囊即可打开面板。
 4. **VS Code（官方扩展 / Remote-SSH）**：
@@ -170,14 +158,15 @@ git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antig
 5. **Antigravity CLI (`agy`) 底部胶囊**：
    - 检测到 `~/.gemini/antigravity-cli` 时自动写入原生 `statusLine` 配置（保留已有自定义 `statusLine.command`），在终端底栏单行显示当前活跃状态、输出速率、首字延迟与上下文占比（如 `● 1 运行中   38.1 t/s | 0.85s | ◎ 17%`）。
    - 可在 `agy` 中通过 `/statusline` 或在面板 **偏好设置 → 界面编排 → 挂载胶囊** 开关及调整显示顺序。
-6. **独立 Web 服务（纯终端 / 远程服务器）**：
+6. **独立 Web 大屏（全屏个人主页 + 监控面板）**：
 
 ```bash
-# 1. 在远程服务器上启动（默认监听 127.0.0.1:8787）
+# 1. 本地启动（默认监听 127.0.0.1:8787）
 node ~/.gemini/config/plugins/usage-monitor/sidecars/panel/standalone.mjs --port 8787
 
-# 2. 本地端口转发后，浏览器访问 http://localhost:8787
-ssh -L 8787:127.0.0.1:8787 user@your-server
+# 2. 浏览器访问：
+#    全屏个人主页：http://127.0.0.1:8787/profile
+#    完整监控面板：http://127.0.0.1:8787/
 ```
 
 <details>
@@ -242,18 +231,7 @@ npm run build
 npm test
 ```
 
-## 参与贡献与开源协议
+## 致谢与开源协议
 
-欢迎提交 Issue 或 Pull Request。若修改了 `sidecars/panel/src/` 下的前端源码，请先执行 `npm run build` 重新生成产物，并确保 `npm test` 全部通过。
-
-本项目基于 [GNU General Public License v3.0](LICENSE) 开源。
-
-## Star 趋势
-
-<a href="https://www.star-history.com/#yuhuan-dev/antigravity-usage-monitor&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date" />
-  </picture>
-</a>
+- 本项目基于上游开源项目 [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) 二次开发。
+- 遵循 [GNU General Public License v3.0](LICENSE) 开源协议。

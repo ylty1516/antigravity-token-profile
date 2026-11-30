@@ -242,6 +242,20 @@ app.page(
 );
 
 app.page(
+  '/profile',
+  async () => {
+    const rawHtml = await readLocalAsync('index.html');
+    const html = isTestHarnessEnv
+      ? rawHtml
+      : injectHostThemeFallbackIntoHtml(rawHtml, readCachedHostThemeSnapshotSync());
+    return new Response(html, {
+      contentType: 'text/html; charset=utf-8',
+      headers: NO_STORE_HEADERS,
+    });
+  }
+);
+
+app.page(
   '/app.js',
   async () =>
     new Response(await readLocalAsync('app.js'), {
@@ -270,7 +284,9 @@ for (const route of BRIDGE_API_ROUTE_DEFS) {
       handleProtectedApi(
         route.path,
         route.method,
-        route.method === 'GET' && route.action !== 'telemetry' ? undefined : data,
+        route.method === 'GET' && route.action !== 'telemetry' && route.action !== 'profile_get'
+          ? undefined
+          : data,
         req
       ),
     route.method

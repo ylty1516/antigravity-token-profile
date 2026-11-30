@@ -262,6 +262,7 @@ export const QUOTA_RESERVATION_STATE_FILE = join(DATA_DIR, 'quota_reservation_st
 export const SAFETY_MONITOR_STATE_FILE = join(DATA_DIR, 'safety_monitor_state.json');
 export const ACCOUNT_QUOTA_HISTORY_FILE = join(DATA_DIR, 'account_quota_history.json');
 export const DEEP_STATS_COVERAGE_MEMO_FILE = join(DATA_DIR, 'deep_stats_coverage_memo.json');
+export const PROFILE_SHOWCASE_FILE = join(DATA_DIR, 'profile_showcase.json');
 
 /**
  * 本地对话记录目录、脑图日志目录、守护发现目录与跨端深层统计缓存路径候选列表（联合覆盖 Desktop / CLI / IDE）。

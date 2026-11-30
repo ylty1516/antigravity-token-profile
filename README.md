@@ -2,14 +2,14 @@
 
 <img src="assets/logo.svg" alt="Antigravity Usage & Speed Monitor Logo" width="84" />
 
-# Antigravity Usage & Speed Monitor
+# Antigravity Token Profile & Usage Monitor
 
-Local usage, speed, context, and quota monitor for Google Antigravity 2.0, Antigravity IDE, VS Code (official extension), and Antigravity CLI, with no external npm dependencies.
+Dark minimalist personal Token Profile Showcase (avatar, 5-metric career strip, Showcase cards, and 53-week electric-blue Token Activity heatmap) + full real-time local usage, speed, context, and quota monitor for Google Antigravity 2.0, Antigravity IDE, VS Code (official extension), and Antigravity CLI — with zero external npm dependencies.
 
-[![Release](https://img.shields.io/github/v/release/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=2A5E76&label=release)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/yuhuan-dev/antigravity-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases)
-[![Stars](https://img.shields.io/github/stars/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=f59e0b)](https://github.com/yuhuan-dev/antigravity-usage-monitor/stargazers)
-[![License](https://img.shields.io/github/license/yuhuan-dev/antigravity-usage-monitor?style=flat-square&color=3b82f6)](LICENSE)
+> Built upon [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) under the [GNU General Public License v3.0](LICENSE).
+
+[![Stars](https://img.shields.io/github/stars/ylty1516/antigravity-token-profile?style=flat-square&color=f59e0b)](https://github.com/ylty1516/antigravity-token-profile/stargazers)
+[![License](https://img.shields.io/github/license/ylty1516/antigravity-token-profile?style=flat-square&color=3b82f6)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20npm%20packages-10b981?style=flat-square)](#local-development)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-6366f1?style=flat-square)](#client-support)
 
@@ -21,16 +21,17 @@ English · [简体中文](README.zh-CN.md)
 
 <img src="assets/preview.png" alt="Antigravity Usage Monitor Preview" width="100%" />
 
-<br />
-
-[Latest Release](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest) · [Download ZIP (`usage-monitor.zip`)](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip)
-
 </div>
 
 ---
 
 ## Features
 
+- **Dark Minimalist Token Profile & Showcase (`/profile` + Plugin Tab)**:
+  - **Identity & Career Pill Bar**: Centered circular avatar (supports local upload with client-side crop/compression), display name, `@handle`, and a 5-metric career strip tracking **Lifetime tokens**, **Peak tokens** (single-day max), **Longest task** (continuous session burst), **Longest streak**, and **Current streak**.
+  - **Showcase Artwork Cards**: Highlight featured projects with uploaded cover images, 6 built-in dark editorial gradients, optional external links, and local Antigravity workspace linking (automatically shows live project token totals).
+  - **53-Week Electric-Blue Token Activity**: Rolling 12-month `53 × 7` luminous blue dot matrix (`Daily`), 53-week bar chart (`Weekly`), and smooth lifetime growth curve (`Cumulative`), complete with floating rounded hover tooltips and aligned month labels.
+  - **Dual-Form One-Click Access**: Ships both as a native Antigravity plugin (top-bar capsule 5-tab popover + dedicated `Token Profile` and `Usage Monitor` side pane views) and a standalone full-screen web showcase (`http://127.0.0.1:8787/profile`).
 - **Live Metrics & Customizable Layout**: Tracks output speed (`tok/s`), time-to-first-token (`TTFT`), session average speed, step/session USD cost, cache hit rate, tightest remaining quota, and session tokens. You can choose and reorder the overview metric cards (4 shown by default out of 9 options) and section blocks.
 - **10-Category Context Breakdown**: Shows the token breakdown of the latest request across assistant replies, tool results, user messages, subagent notifications, checkpoints, system prompts, system tools, MCP tools, skills, and user rules, with a switcher between the main agent and spawned subagents.
 - **Quota Pool Tracking, Lease Reservation & Burn-Rate Reference**: Reads 5-hour and weekly quotas, reset timers, and cycle consumption across `Gemini`, `Gemini 4 Argon`, `Gemini 4 Carbon`, and `Claude & GPT` pools (plus Ultra `5x / 20x` tier badges), renders an in-flight lease reservation segment with an account-isolated per-model burn-rate & equivalent full-pool cost popover (`?`), and preserves cached quota data with a stale notice when upstream is temporarily unavailable.
@@ -122,38 +123,25 @@ English · [简体中文](README.zh-CN.md)
 
 Keep the folder name as `usage-monitor`. **No `npm install` is needed.**
 
-### Option 1: Release ZIP
-
-Download [`usage-monitor.zip`](https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip) and extract it into `~/.gemini/config/plugins/` so the directory path is `~/.gemini/config/plugins/usage-monitor`.
-
-<details>
-<summary>Windows PowerShell command for ZIP installation</summary>
-
-```powershell
-$pluginsDir = "$env:USERPROFILE\.gemini\config\plugins"
-New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
-Invoke-WebRequest -Uri "https://github.com/yuhuan-dev/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip" -OutFile "$env:TEMP\usage-monitor.zip"
-Expand-Archive -Path "$env:TEMP\usage-monitor.zip" -DestinationPath $pluginsDir -Force
-```
-
-</details>
-
-### Option 2: Git Clone
+### Option 1: Git Clone (Recommended)
 
 ```powershell
 # Windows (PowerShell)
-git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antigravity-usage-monitor.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
+git clone --filter=blob:none --single-branch https://github.com/ylty1516/antigravity-token-profile.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
 ```
 
 ```bash
 # macOS / Linux
-git clone --filter=blob:none --single-branch https://github.com/yuhuan-dev/antigravity-usage-monitor.git ~/.gemini/config/plugins/usage-monitor
+git clone --filter=blob:none --single-branch https://github.com/ylty1516/antigravity-token-profile.git ~/.gemini/config/plugins/usage-monitor
 ```
 
-Or ask Antigravity directly:
+### Option 2: Pack Clean Runtime ZIP from Source
 
-```text
-Clone https://github.com/yuhuan-dev/antigravity-usage-monitor with --filter=blob:none --single-branch to ~/.gemini/config/plugins/usage-monitor and enable the plugin
+```bash
+cd sidecars/panel
+npm run build
+npm run pack:release
+# Extract usage-monitor.zip into ~/.gemini/config/plugins/
 ```
 
 ---
@@ -162,7 +150,7 @@ Clone https://github.com/yuhuan-dev/antigravity-usage-monitor with --filter=blob
 
 1. Open **Customizations → Installed** in the left sidebar and enable `usage-monitor`.
 2. **Antigravity 2.0 (Desktop)**:
-   - Mounts a capsule in the top-right titlebar (**hover** for summary, **click** for the 4-tab popover, **right-click** to refresh), alongside the right auxiliary sidebar pane.
+   - Mounts a capsule in the top-right titlebar (**hover** for summary, **click** for the 5-tab popover including **Profile** (`4`), **right-click** to refresh), alongside two right auxiliary sidebar views: **Usage Monitor** (`/`) and **Token Profile** (`/profile`).
 3. **Antigravity IDE**:
    - **Restart Antigravity IDE once** after enabling for the first time. Keep **Mount Mode** on **Dual-mount** and click the top-bar capsule to open the panel.
 4. **VS Code (Extension / Remote-SSH)**:
@@ -170,14 +158,15 @@ Clone https://github.com/yuhuan-dev/antigravity-usage-monitor with --filter=blob
 5. **Antigravity CLI (`agy`)**:
    - When `~/.gemini/antigravity-cli` exists, `statusLine` in `settings.json` is configured automatically (existing third-party `statusLine.command` entries are left untouched) to render a single-line ANSI bar (`● 1 active   38.1 t/s | 0.85s | ◎ 17%`).
    - Toggle via `/statusline` in `agy` or **Preferences → Structure → Mount & Capsule Bar**.
-6. **Standalone Web Server (Headless / Remote)**:
+6. **Standalone Web Server & Full-Screen Profile Showcase**:
 
 ```bash
-# 1. Start on the host (listens on 127.0.0.1:8787 by default)
+# 1. Start locally (listens on 127.0.0.1:8787 by default)
 node ~/.gemini/config/plugins/usage-monitor/sidecars/panel/standalone.mjs --port 8787
 
-# 2. Forward the port locally and open http://localhost:8787
-ssh -L 8787:127.0.0.1:8787 user@your-server
+# 2. Open Full-Screen Profile Showcase or Monitor Dashboard:
+#    http://127.0.0.1:8787/profile
+#    http://127.0.0.1:8787/
 ```
 
 <details>
@@ -242,18 +231,7 @@ npm run build
 npm test
 ```
 
-## Contributing & License
+## Credits & License
 
-Issues and pull requests are welcome. If you modify files under `sidecars/panel/src/`, please rebuild via `npm run build` and make sure `npm test` passes.
-
-Licensed under the [GNU General Public License v3.0](LICENSE).
-
-## Star History
-
-<a href="https://www.star-history.com/#yuhuan-dev/antigravity-usage-monitor&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=yuhuan-dev/antigravity-usage-monitor&type=Date" />
-  </picture>
-</a>
+- Built on top of the open-source project [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor).
+- Licensed under the [GNU General Public License v3.0](LICENSE).

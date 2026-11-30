@@ -18,19 +18,22 @@ import {
   telemetryStore,
 } from './store/telemetryStore.js';
 import { dismissUiToast, getViewTabs, uiStore } from './store/uiStore.js';
+import { profileStore, setProfileFullscreen } from './store/profileStore.js';
 import { BridgeStatusNotice } from './components/settings/BridgeStatusNotice.js';
 import { TopSessionHeader } from './components/layout/TopSessionHeader.js';
 import { TopLongPillNav } from './components/ui/TopLongPillNav.js';
 import { LiveOverviewView } from './views/LiveOverviewView.js';
 import { ConsumptionView } from './views/ConsumptionView.js';
 import { StepsDetailView } from './views/StepsDetailView.js';
+import { ProfileView } from './views/ProfileView.js';
 import { SettingsView } from './views/SettingsView.js';
 
 const APP_VIEW_SHORTCUT_MAP = Object.freeze({
   1: 'overview',
   2: 'consumption',
   3: 'steps',
-  4: 'settings',
+  4: 'profile',
+  5: 'settings',
 });
 
 function isEditableKeyTarget(e) {
@@ -64,6 +67,7 @@ export const App = defineComponent({
     const overviewView = LiveOverviewView();
     const consumptionView = ConsumptionView();
     const stepsView = StepsDetailView({ onLayoutChange });
+    const profileView = ProfileView();
     const settingsView = SettingsView();
 
     const globalBridgeNotice = BridgeStatusNotice({
@@ -103,6 +107,7 @@ export const App = defineComponent({
       overview: overviewView.el,
       consumption: consumptionView.el,
       steps: stepsView.el,
+      profile: profileView.el,
       settings: settingsView.el,
     };
 
@@ -110,6 +115,7 @@ export const App = defineComponent({
       overviewView.el,
       consumptionView.el,
       stepsView.el,
+      profileView.el,
       settingsView.el,
     ]);
 
@@ -292,9 +298,19 @@ export const App = defineComponent({
           stepsView.refs?.refreshStepTableViewport?.();
           stepsView.refs?.stepsScroll?.refresh();
           stepsView.refs?.modelsScroll?.refresh();
+        } else if (activeView === 'profile') {
+          profileView.refs?.viewScrollbar?.refresh();
         } else if (activeView === 'settings') {
           settingsView.refs?.viewScrollbar?.refresh();
         }
+        if (activeView !== 'profile' && profileStore.getState().fullscreen) {
+          setProfileFullscreen(false, { syncUrl: true });
+        }
+        patchClasses(shellEl, {
+          'is-profile-fullscreen': Boolean(
+            activeView === 'profile' && profileStore.getState().fullscreen
+          ),
+        });
         syncStepsBadge();
         syncGlobalBridgeBanner();
       }
@@ -352,6 +368,15 @@ export const App = defineComponent({
     );
     syncToastState(uiStore.getState().toast);
 
+    const unsubProfileFull = profileStore.subscribe(
+      (st) => st.fullscreen,
+      (isFull) => {
+        patchClasses(shellEl, {
+          'is-profile-fullscreen': Boolean(isFull && uiStore.getState().activeView === 'profile'),
+        });
+      }
+    );
+
     const unsubI18n = i18nStore.subscribe(
       (st) => st.locale,
       () => {
@@ -369,6 +394,7 @@ export const App = defineComponent({
       unsubStepCount();
       unsubScopeBadge();
       unsubToast();
+      unsubProfileFull();
       unsubI18n();
       globalBridgeNotice.destroy();
       sessionHeader.destroy();
@@ -376,6 +402,7 @@ export const App = defineComponent({
       overviewView.destroy();
       consumptionView.destroy();
       stepsView.destroy();
+      profileView.destroy();
       settingsView.destroy();
     });
 
@@ -390,6 +417,7 @@ export const App = defineComponent({
         overviewView,
         consumptionView,
         stepsView,
+        profileView,
         settingsView,
       },
     };

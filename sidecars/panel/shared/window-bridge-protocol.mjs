@@ -67,6 +67,8 @@ export const BRIDGE_API_ROUTE_DEFS = Object.freeze([
     action: 'sessions_redact_ledger',
   }),
   Object.freeze({ path: '/api/sessions/reveal', method: 'POST', action: 'sessions_reveal' }),
+  Object.freeze({ path: '/api/profile', method: 'GET', action: 'profile_get' }),
+  Object.freeze({ path: '/api/profile', method: 'POST', action: 'profile_update' }),
 ]);
 
 export const BRIDGE_API_PATHS = Object.freeze(BRIDGE_API_ROUTE_DEFS.map((r) => r.path));
