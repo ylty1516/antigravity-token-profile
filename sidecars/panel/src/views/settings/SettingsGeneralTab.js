@@ -235,6 +235,7 @@ export const SettingsGeneralTab = defineComponent({
 
     const currencySelect = CustomSelect({
       ariaLabel: t('settings.gen.currencyLabel'),
+      icon: 'currency',
       modelValue: draftDisplayCurrency,
       options: getDisplayCurrencyOptions(),
       onUpdateModelValue: async (val) => {

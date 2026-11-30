@@ -612,6 +612,7 @@ export function buildBundle(panelDir = PANEL_DIR) {
     'src/styles/views-profile.css',
     'src/styles/overlay.css',
     'src/styles/modern-ui.css',
+    'src/styles/views-clean.css',
   ];
 
   const cssBundle =

@@ -576,6 +576,7 @@ export const ContextWindowWidget = defineComponent({
             patchAttr(entry.itemEl, 'title', entry.ch.title);
           }
           patchText(entry.valEl, formatTokens(val));
+          patchClasses(entry.itemEl, { 'is-zero': val <= 0 });
           return { entry, val };
         });
         scored.sort((a, b) => b.val - a.val || a.entry.defaultOrder - b.entry.defaultOrder);
@@ -601,6 +602,7 @@ export const ContextWindowWidget = defineComponent({
           patchAttr(slot.swatchEl, 'class', `swatch ${item.ch.segClass}`);
           patchText(slot.labelEl, item.ch.label);
           patchText(slot.valEl, formatTokens(item.val));
+          patchClasses(slot.itemEl, { 'is-zero': item.val <= 0 });
         }
       }
     }
