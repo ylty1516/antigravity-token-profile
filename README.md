@@ -19,7 +19,7 @@ English · [简体中文](README.zh-CN.md)
 
 <br />
 
-<img src="assets/preview.png" alt="Antigravity Usage Monitor Preview" width="100%" />
+<img src="assets/preview.png" alt="Antigravity Token Profile & Showcase Preview" width="100%" />
 
 </div>
 
@@ -51,6 +51,66 @@ English · [简体中文](README.zh-CN.md)
 
 ## Screenshots
 
+### Token Profile & 53-Week Activity Heatmap
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/profile-tooltip.png" alt="Token Profile Showcase with Interactive Heatmap Tooltip" width="100%" />
+      <br />
+      <b>Dark Minimalist Token Profile (<code>/profile</code> &amp; One-Click Composer Popover)</b>
+      <br />
+      <sub>Circular avatar, 5-metric career strip (Lifetime, Peak, Longest task, Longest/Current streak), Showcase project cards, and 53-week electric-blue Token Activity (Daily / Weekly / Cumulative) with floating hover tooltips</sub>
+    </td>
+  </tr>
+</table>
+
+### Refined Obsidian Monitor Panels
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/context.png" alt="Live Overview and Quotas" width="100%" />
+      <br />
+      <b>Live Overview</b>
+      <br />
+      <sub>TPS, TTFT, 10-category compact context chips, Gemini &amp; Claude/GPT quota pools, and live Swarm/subagent tasks</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/analytics.png" alt="Usage Statistics and Trend Curve" width="100%" />
+      <br />
+      <b>Usage Statistics</b>
+      <br />
+      <sub>3+3 KPI overview, cache hit rate, smooth hourly/daily trend curve, and Model / Session rankings</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/subagents.png" alt="Call Details and Subagents" width="100%" />
+      <br />
+      <b>Call Details</b>
+      <br />
+      <sub>Clean sortable Main, Swarm, and Subagent step rows with turn rails, compaction highlights, tokens, and cost</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/settings.png" alt="Preferences and Appearance Settings" width="100%" />
+      <br />
+      <b>Preferences</b>
+      <br />
+      <sub>Structured key-value settings for language, currency FX, theme accents, font scaling, Modern UI, and cloud pricing sync</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="assets/analytics-monthly.png" alt="Client Sources and 12-Month Stacked Usage Breakdown" width="100%" />
+      <br />
+      <b>Client Sources &amp; Monthly Breakdown</b>
+      <br />
+      <sub>Cross-client attribution (App / CLI) and 12-month stacked model cost/token history</sub>
+    </td>
+  </tr>
+</table>
+
 ### IDE & CLI
 
 <table>
@@ -60,7 +120,7 @@ English · [简体中文](README.zh-CN.md)
       <br />
       <b>Antigravity IDE</b>
       <br />
-      <sub>Titlebar capsule and hover popover showing step cost, context usage, and pool quotas</sub>
+      <sub>Titlebar / composer capsule and hover popover showing step cost, context usage, and pool quotas</sub>
     </td>
   </tr>
   <tr>
@@ -70,34 +130,6 @@ English · [简体中文](README.zh-CN.md)
       <b>Antigravity CLI (<code>agy</code>)</b>
       <br />
       <sub>Single-line 24-bit ANSI bottom <code>statusLine</code> with active count, TPS, TTFT, step cost, and color-coded quota/context pill gauges</sub>
-    </td>
-  </tr>
-</table>
-
-### Panel Tabs
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="assets/context.png" alt="Live Overview and Quotas" />
-      <br />
-      <b>Live Overview</b>
-      <br />
-      <sub>TPS, TTFT, 10-category context bar, quota pools with lease reservation, and live Swarm/subagent tasks</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="assets/analytics.png" alt="Usage Statistics" />
-      <br />
-      <b>Usage Statistics</b>
-      <br />
-      <sub>Token totals, cache hit rate, smooth trend chart, and Model / Project / Session rankings</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="assets/subagents.png" alt="Call Details and Subagents" />
-      <br />
-      <b>Call Details</b>
-      <br />
-      <sub>Sortable main, Swarm, and subagent step rows with turn rail, compaction highlight, tokens, and cost</sub>
     </td>
   </tr>
 </table>

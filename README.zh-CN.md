@@ -19,7 +19,7 @@
 
 <br />
 
-<img src="assets/preview.png" alt="Antigravity Usage Monitor 界面预览" width="100%" />
+<img src="assets/preview.png" alt="Antigravity Token Profile 暗黑极简个人主页预览" width="100%" />
 
 </div>
 
@@ -51,6 +51,66 @@
 
 ## 截图
 
+### 个人主页与 53 周电光蓝热力图
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/profile-tooltip.png" alt="暗黑极简个人主页与热力图悬停明细气泡" width="100%" />
+      <br />
+      <b>暗黑极简 Token Profile（<code>/profile</code> 全屏大屏 &amp; 输入框一键浮窗）</b>
+      <br />
+      <sub>居中圆形头像、生涯 5 指标胶囊条（总消耗 / 单日峰值 / 最长任务 / 最长与当前连续天数）、Showcase 作品集卡片与 53 周电光蓝热力图（Daily / Weekly / Cumulative）悬停明细</sub>
+    </td>
+  </tr>
+</table>
+
+### 黑曜石极简监控面板
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/context.png" alt="实时监控与上下文窗口" width="100%" />
+      <br />
+      <b>实时监控</b>
+      <br />
+      <sub>输出速率、首字延迟、10 类紧凑上下文标签卡、Gemini 与 Claude/GPT 配额池及多代理实时任务</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/analytics.png" alt="历史用量及趋势统计" width="100%" />
+      <br />
+      <b>用量统计</b>
+      <br />
+      <sub>3+3 核心指标矩阵、缓存命中率、平滑时段趋势曲线与模型/会话排行</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/subagents.png" alt="主代理与子代理调用明细" width="100%" />
+      <br />
+      <b>调用明细</b>
+      <br />
+      <sub>清爽易读的主代理、蜂群及子代理步骤明细表，支持排序、轮次导轨、压缩高亮与费用拆解</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/settings.png" alt="控制中心与外观设置" width="100%" />
+      <br />
+      <b>控制中心</b>
+      <br />
+      <sub>清晰的左右键值设置布局，支持界面语言、实时汇率货币、主题色、字号缩放与价格表同步</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="assets/analytics-monthly.png" alt="客户端来源与 12 个月堆叠月度统计" width="100%" />
+      <br />
+      <b>客户端来源与月度统计</b>
+      <br />
+      <sub>App / CLI 跨端用量占比拆分与全年 12 个月多模型堆叠费用/Token 走势</sub>
+    </td>
+  </tr>
+</table>
+
 ### IDE 与 CLI
 
 <table>
@@ -60,7 +120,7 @@
       <br />
       <b>Antigravity IDE</b>
       <br />
-      <sub>顶栏悬浮胶囊与速览浮窗，显示当前步骤费用、上下文占用与配额状态</sub>
+      <sub>顶栏 / 输入框悬浮胶囊与速览浮窗，实时查看步骤费用、上下文占用与配额状态</sub>
     </td>
   </tr>
   <tr>
@@ -70,34 +130,6 @@
       <b>Antigravity CLI (<code>agy</code>)</b>
       <br />
       <sub>终端底栏单行 24-bit ANSI <code>statusLine</code>，支持彩色胶囊/进度条/紧凑三档样式，实时显示活跃数、输出速率、首字延迟、单步费用及配额/上下文占比</sub>
-    </td>
-  </tr>
-</table>
-
-### 面板标签页
-
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <img src="assets/context.png" alt="实时监控及上下文窗口" />
-      <br />
-      <b>实时监控</b>
-      <br />
-      <sub>输出速率、首字延迟、10 类上下文构成、带预占估算的配额池及蜂群/子代理运行任务</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="assets/analytics.png" alt="历史用量及趋势统计" />
-      <br />
-      <b>用量统计</b>
-      <br />
-      <sub>Token 汇总、缓存命中率、平滑趋势曲线及模型/项目/会话三合一排行</sub>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="assets/subagents.png" alt="主代理、蜂群及子代理调用明细" />
-      <br />
-      <b>调用明细</b>
-      <br />
-      <sub>支持排序的主代理、蜂群及子代理调用记录，含轮次导轨、压缩行高亮及费用拆解</sub>
     </td>
   </tr>
 </table>
